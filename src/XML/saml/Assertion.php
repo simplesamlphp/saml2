@@ -14,6 +14,7 @@ use SimpleSAML\SAML2\XML\CanonicalizableElementTrait;
 use SimpleSAML\SAML2\XML\EncryptableElementTrait;
 use SimpleSAML\SAML2\XML\SignableElementTrait;
 use SimpleSAML\SAML2\XML\SignedElementTrait;
+use SimpleSAML\XML\DOMDocumentFactory;
 use SimpleSAML\XML\Exception\InvalidDOMElementException;
 use SimpleSAML\XML\Exception\MissingElementException;
 use SimpleSAML\XML\Exception\TooManyElementsException;
@@ -307,7 +308,10 @@ final class Assertion extends AbstractSamlElement implements
         if (!empty($signature)) {
             $assertion->setSignature($signature[0]);
             $assertion->wasSignedAtConstruction = true;
-            $assertion->setXML($xml);
+
+            $doc = DOMDocumentFactory::create();
+            $doc->appendChild($doc->importNode($xml, true));
+            $assertion->setXML($doc->documentElement);
         }
 
         return $assertion;
