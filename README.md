@@ -21,13 +21,66 @@ Note that the **HTTP Artifact Binding and SOAP client do not work** outside of S
 
 ## Which version to pick?
 
-The latest released version (`4.x` range) is the _preferred version_.
-The `3.x branch` is our LTS branch and will be supported as long as supported releases of [SimpleSAMLphp](https://www.simplesamlphp.org) are using this branch.
+The latest released version (`7.x` range) is the _preferred version_.
 
-All other branches (`3.x` and earlier) are no longer supported and will not receive any maintenance or
-(security) fixes. Do not use these versions.
 
-We conform to [Semantic Versioning](https://semver.org/).
+## Supported Versions
+
+<table class="tg">
+<thead>
+  <tr>
+    <th class="tg-0pky">Version</th>
+    <th class="tg-0pky">Active support</th>
+    <th class="tg-0pky">Security support</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="tg-d52n">7.0</td>
+    <td class="tg-d52n">Next release +6mo</td>
+    <td class="tg-d52n">Next release +1yr</td>
+  </tr>
+  <tr>
+    <td class="tg-3wb8">6.3</td>
+    <td class="tg-d52n">As long as SimpleSAMLphp 2.5 is supported</td>
+    <td class="tg-d52n">As long as SimpleSAMLphp 2.5 is supported</td>
+  </tr>
+  <tr>
+    <td class="tg-3wb8">6.0 - 6.2</td>
+    <td class="tg-tw5s">No support</td>
+    <td class="tg-tw5s">No support</td>
+  </tr>
+  <tr>
+    <td class="tg-3wb8">5.0</td>
+    <td class="tg-tw5s">2026-09-14</td>
+    <td class="tg-3wb8">2027-03-14</td>
+  </tr>
+  <tr>
+    <td class="tg-3wb8">4.21</td>
+    <td class="tg-tw5s">As long as SimpleSAMLphp 2.6 is supported</td>
+    <td class="tg-tw5s">As long as SimpleSAMLphp 2.6 is supported</td>
+  </tr>
+  <tr>
+    <td class="tg-3wb8">4.20</td>
+    <td class="tg-d52n">As long as SimpleSAMLphp 2.5 is supported</td>
+    <td class="tg-d52n">As long as SimpleSAMLphp 2.5 is supported</td>
+  </tr>
+  <tr>
+    <td class="tg-3wb8">4.19</td>
+    <td class="tg-tw5s">2026-09-14</td>
+    <td class="tg-3wb8">2027-03-14</td>
+  </tr>
+  <tr>
+    <td class="tg-3wb8">&lt; 4.19</td>
+    <td class="tg-tw5s">No support</td>
+    <td class="tg-3wb8">No support</td>
+  </tr>
+</tbody>
+</table>
+
+Support is directly tied to supported releases of [SimpleSAMLphp](https://www.simplesamlphp.org).
+
+As of version 5.x we conform to [Semantic Versioning](https://semver.org/).
 Be sure to check the [UPGRADING.md](UPGRADING.md) file if you are upgrading from an older version. Here
 you will find instructions on how to deal with BC breaking changes between versions.
 
