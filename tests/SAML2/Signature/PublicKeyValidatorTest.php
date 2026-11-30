@@ -39,6 +39,7 @@ final class PublicKeyValidatorTest extends MockeryTestCase
      */
     public function setUp(): void
     {
+        parent::setUp();
         $this->mockConfiguration = Mockery::mock(CertificateProvider::class);
         $this->mockSignedElement = Mockery::mock(AbstractMessage::class);
     }

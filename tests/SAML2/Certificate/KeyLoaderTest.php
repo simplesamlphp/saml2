@@ -36,6 +36,7 @@ final class KeyLoaderTest extends MockeryTestCase
      */
     protected function setUp(): void
     {
+        parent::setUp();
         $this->keyLoader = new KeyLoader();
         $this->configurationMock = Mockery::mock(CertificateProvider::class);
     }

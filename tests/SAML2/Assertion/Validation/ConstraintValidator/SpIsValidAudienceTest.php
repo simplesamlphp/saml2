@@ -108,6 +108,7 @@ final class SpIsValidAudienceTest extends MockeryTestCase
      */
     public function setUp(): void
     {
+        parent::setUp();
         $this->serviceProvider = Mockery::mock(ServiceProvider::class);
     }
 

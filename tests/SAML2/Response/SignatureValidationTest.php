@@ -62,6 +62,7 @@ final class SignatureValidationTest extends MockeryTestCase
      */
     protected function setUp(): void
     {
+        parent::setUp();
         $this->assertionProcessorBuilder = Mockery::mock('alias:SimpleSAML\SAML2\Assertion\ProcessorBuilder');
         $this->assertionProcessor = Mockery::mock(AssertionProcessor::class);
         $this->assertionProcessorBuilder
