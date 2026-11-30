@@ -29,6 +29,7 @@ use SimpleSAML\XMLSchema\Type\IDValue;
 use SimpleSAML\XMLSchema\Type\StringValue;
 use SimpleSAML\XMLSecurity\Alg\KeyTransport\KeyTransportAlgorithmFactory;
 use SimpleSAML\XMLSecurity\TestUtils\PEMCertificatesMock;
+use SimpleSAML\XMLSecurity\XML\ds\DigestMethod;
 use SimpleSAML\XMLSecurity\XML\ds\KeyInfo;
 use SimpleSAML\XMLSecurity\XML\xenc\CarriedKeyName;
 use SimpleSAML\XMLSecurity\XML\xenc\CipherData;
@@ -109,7 +110,10 @@ final class EncryptedIDTest extends TestCase
                         CipherValue::fromString('he5ZBjtfp/1/Y3PgE/CWspDPADig9vuZ7yZyYXDQ1wA/HBTPCldtL/p6UT5RCAFYUwN6kp3jnHkhK1yMjrI1SMw0n5NEc2wO9N5inQIeQOZ8XD9yD9M5fHvWz2ByNMGlB35RWMnBRHzDi1PRV7Irwcs9WoiODh3i6j2vYXP7cAo='),
                     ),
                     encryptionMethod: new EncryptionMethod(
-                        AnyURIValue::fromString('http://www.w3.org/2009/xmlenc11#rsa-oaep'),
+                        algorithm: AnyURIValue::fromString('http://www.w3.org/2009/xmlenc11#rsa-oaep'),
+                        children: [
+                            new DigestMethod(AnyURIValue::fromString(C::DIGEST_SHA1)),
+                        ],
                     ),
                 ),
             ]),
@@ -122,7 +126,10 @@ final class EncryptedIDTest extends TestCase
             recipient: StringValue::fromString(C::ENTITY_SP),
             carriedKeyName: CarriedKeyName::fromString('Name of the key'),
             encryptionMethod: new EncryptionMethod(
-                AnyURIValue::fromString('http://www.w3.org/2009/xmlenc11#rsa-oaep'),
+                algorithm: AnyURIValue::fromString('http://www.w3.org/2009/xmlenc11#rsa-oaep'),
+                children: [
+                    new DigestMethod(AnyURIValue::fromString(C::DIGEST_SHA1)),
+                ],
             ),
             referenceList: new ReferenceList([
                 new DataReference(

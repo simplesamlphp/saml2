@@ -11,6 +11,7 @@ use SimpleSAML\XMLSecurity\Alg\Encryption\EncryptionAlgorithmFactory;
 use SimpleSAML\XMLSecurity\Alg\Encryption\EncryptionAlgorithmInterface;
 use SimpleSAML\XMLSecurity\Constants as C;
 use SimpleSAML\XMLSecurity\Key\SymmetricKey;
+use SimpleSAML\XMLSecurity\XML\ds\DigestMethod;
 use SimpleSAML\XMLSecurity\XML\ds\KeyInfo;
 use SimpleSAML\XMLSecurity\XML\EncryptableElementTrait as ParentEncryptableElementTrait;
 use SimpleSAML\XMLSecurity\XML\xenc\CipherData;
@@ -43,15 +44,19 @@ trait EncryptableElementTrait
     public function encrypt(EncryptionAlgorithmInterface $encryptor): EncryptedData
     {
         $keyInfo = null;
-        if (in_array($encryptor->getAlgorithmId(), C::$KEY_TRANSPORT_ALGORITHMS)) {
+        if (in_array($encryptor->getAlgorithmId(), C::$KEY_TRANSPORT_ALGORITHMS, true)) {
             // the encryptor uses a key transport algorithm, use that to generate a session key
-            $sessionKey = SymmetricKey::generate($this->sessionKeyLen);
+            $sessionKeyLen = $this->getSessionKeyLengthForCipher($this->blockCipherAlgId);
+            $sessionKey = SymmetricKey::generate($sessionKeyLen);
 
             $encryptedKey = EncryptedKey::fromKey(
                 $sessionKey,
                 $encryptor,
                 new EncryptionMethod(
-                    AnyURIValue::fromString($encryptor->getAlgorithmId()),
+                    algorithm: AnyURIValue::fromString($encryptor->getAlgorithmId()),
+                    children: [
+                        new DigestMethod(AnyURIValue::fromString(C::DIGEST_SHA1)),
+                    ],
                 ),
             );
 

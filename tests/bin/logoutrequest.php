@@ -25,7 +25,7 @@ ContainerSingleton::setContainer($container);
 
 $encryptor = (new KeyTransportAlgorithmFactory())->getAlgorithm(
     C::KEY_TRANSPORT_OAEP,
-    PEMCertificatesMock::getPublicKey(PEMCertificatesMock::SELFSIGNED_PUBLIC_KEY),
+    PEMCertificatesMock::getPublicKey(PEMCertificatesMock::PUBLIC_KEY),
 );
 $nid = new NameID(SAMLStringValue::fromString('very secret'));
 $eid = new EncryptedID($nid->encrypt($encryptor));
@@ -38,7 +38,7 @@ $logoutRequest = new LogoutRequest(
         new SessionIndex(SAMLStringValue::fromString('SomeSessionIndex1')),
         new SessionIndex(SAMLStringValue::fromString('SomeSessionIndex2')),
     ],
-    issuer: new Issuer(SAMLStringValue::fromString('urn:test:TheIssuer')),
+    issuer: new Issuer(SAMLStringValue::fromString('urn:x-simplesamlphp:issuer')),
 );
 
 $logoutRequest = $logoutRequest->toXML();

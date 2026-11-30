@@ -187,7 +187,7 @@ final class LogoutRequestTest extends TestCase
 
         $decryptor = (new KeyTransportAlgorithmFactory())->getAlgorithm(
             $encid->getEncryptedKeys()[0]->getEncryptionMethod()?->getAlgorithm()->getValue(),
-            PEMCertificatesMock::getPrivateKey(PEMCertificatesMock::SELFSIGNED_PRIVATE_KEY),
+            PEMCertificatesMock::getPrivateKey(PEMCertificatesMock::PRIVATE_KEY),
         );
         $identifier = $encid->decrypt($decryptor);
         $this->assertInstanceOf(NameID::class, $identifier);

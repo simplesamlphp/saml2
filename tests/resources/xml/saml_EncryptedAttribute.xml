@@ -3,20 +3,16 @@
     <xenc:EncryptionMethod Algorithm="http://www.w3.org/2009/xmlenc11#aes256-gcm"/>
     <ds:KeyInfo>
       <xenc:EncryptedKey>
-        <xenc:EncryptionMethod Algorithm="http://www.w3.org/2009/xmlenc11#rsa-oaep"/>
+        <xenc:EncryptionMethod Algorithm="http://www.w3.org/2009/xmlenc11#rsa-oaep">
+          <ds:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+        </xenc:EncryptionMethod>
         <xenc:CipherData>
-          <xenc:CipherValue>OrBjuSpU4nnUeh4p3iBW82E0W7xVQEdELUi+PpHkpH6LcPQJBj4sLOSuzBNTmbo4cGouP3H5oyBcbILKFA2fYEAc8r17WHFD5NbWjTesWJWoH2E2vYmIdqi31109tiI55mDNGbWm02YHbz3opgmyZB6ABoj/1vHshZaWtDlDIbY=</xenc:CipherValue>
+          <xenc:CipherValue>A1IOGiKXny0A8UacfAbgqQOfZclzOMIIqcPl+EA4PjBvWBWWSU6IXC/X02o7m3KnUGAtnj1JRMhok2aa3O91Fl25iz9CntJvAlCd3mxUp+rL+X4mnl0kOUuG/sRy4syKgDUHhzUr8girDP7R9ItjmJPnH6U4xf5pDLDTOjX8/gw=</xenc:CipherValue>
         </xenc:CipherData>
       </xenc:EncryptedKey>
     </ds:KeyInfo>
     <xenc:CipherData>
-      <xenc:CipherValue>1XgQwRaembYBgx/L+EtbKy8L/C09Jyp6RMPkuMNddV6PP2+ZeX+brAftzEB1j9BbjqmSHIQU85E6Up37Naeh1VNn6KTyv1r4S1oa8AJu6P4++MdRGkifWUhgqsfLdUZFiMAF5tnLor4dU/Iqr3+iWYUIbsCUkZh2uSfuYqCsVgZlJsXY2tlDgdMtbWTMGWl+Z6oP0Y83+ygo8k05uVkhYctbAThfi7daSclsna5F4PzIycdtowyzpmjVrO5t3qmUzPOiljJx1sMJFOdDcbM=</xenc:CipherValue>
+      <xenc:CipherValue>lUpeLASf1vFy2Gn/oKdVG53EC9REjOEt86o8jkrWlPw+5m+7jC5dAmu4Ic6JmZCHx0x75udsQ/GrNGhaKCvUsHvWih+zLXY5XP0eGwjk4CBod8c20HTsqzOfIMXCrPabuXDeniBJkRXDaPNuSKeSDH4IWTQm+iObrRaq/J3/QNjIPfR3d93E4MrLOO7bbWEqPtmmnKgWVKatGcfRgXCaQTmI4MUDmKxjkxNPEdfu3ER8DueZAXXP+1bn5kwP0tkyg3/s45aBsNEstg==</xenc:CipherValue>
     </xenc:CipherData>
   </xenc:EncryptedData>
-  <xenc:EncryptedKey>
-    <xenc:EncryptionMethod Algorithm="http://www.w3.org/2009/xmlenc11#rsa-oaep"/>
-    <xenc:CipherData>
-      <xenc:CipherValue>OrBjuSpU4nnUeh4p3iBW82E0W7xVQEdELUi+PpHkpH6LcPQJBj4sLOSuzBNTmbo4cGouP3H5oyBcbILKFA2fYEAc8r17WHFD5NbWjTesWJWoH2E2vYmIdqi31109tiI55mDNGbWm02YHbz3opgmyZB6ABoj/1vHshZaWtDlDIbY=</xenc:CipherValue>
-    </xenc:CipherData>
-  </xenc:EncryptedKey>
 </saml:EncryptedAttribute>
