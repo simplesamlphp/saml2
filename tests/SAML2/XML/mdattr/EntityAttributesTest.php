@@ -153,7 +153,6 @@ final class EntityAttributesTest extends TestCase
         );
         $unsignedAssertion->sign($signer);
         $signedAssertion = Assertion::fromXML($unsignedAssertion->toXML());
-
         $attribute2 = new Attribute(
             name: SAMLStringValue::fromString('foo'),
             nameFormat: SAMLAnyURIValue::fromString('urn:simplesamlphp:v1:simplesamlphp'),
