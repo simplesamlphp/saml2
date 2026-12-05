@@ -98,7 +98,8 @@ class MockContainer extends AbstractContainer
      */
     public function setBlacklistedAlgorithms(?array $algos): void
     {
-        $this->blacklistedEncryptionAlgorithms = [];
+        $this->blacklistedEncryptionAlgorithms = $algos;
+        $this->blacklistedSignatureAlgorithms = $algos;
     }
 
 

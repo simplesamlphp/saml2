@@ -6,6 +6,7 @@ namespace SimpleSAML\SAML2\Signature;
 
 use Exception;
 use Psr\Log\LoggerInterface;
+use SimpleSAML\SAML2\Compat\ContainerSingleton;
 use SimpleSAML\SAML2\Utilities\ArrayCollection;
 use SimpleSAML\XMLSecurity\Alg\Signature\SignatureAlgorithmFactory;
 use SimpleSAML\XMLSecurity\CryptoEncoding\PEM;
@@ -42,9 +43,11 @@ abstract class AbstractChainedValidator implements ChainedValidator
         ArrayCollection $pemCandidates,
     ): bool {
         $lastException = null;
+        $container = ContainerSingleton::getInstance();
+        $blacklist = $container->getBlacklistedSignatureAlgorithms() ?? SignatureAlgorithmFactory::DEFAULT_BLACKLIST;
         foreach ($pemCandidates as $index => $candidateKey) {
             $cert = new X509(PEM::fromString($candidateKey->getCertificate()));
-            $verifier = (new SignatureAlgorithmFactory())->getAlgorithm(
+            $verifier = (new SignatureAlgorithmFactory($blacklist))->getAlgorithm(
                 $element->getSignature()?->getSignedInfo()->getSignatureMethod()->getAlgorithm(),
                 $cert->getPublicKey(),
             );
