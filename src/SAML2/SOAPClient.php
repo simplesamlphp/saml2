@@ -49,7 +49,6 @@ class SOAPClient
         $ctxOpts = [
             'ssl' => [
                 'capture_peer_cert' => true,
-                'allow_self_signed' => true
             ],
         ];
 
