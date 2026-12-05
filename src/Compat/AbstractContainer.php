@@ -198,14 +198,6 @@ abstract class AbstractContainer
      */
     abstract public function getClock(): ClockInterface;
 
-    /**
-     *
-     * @returns array of PublicKey
-     */
-    public function getPublicSigningKeysForEntity($entity): array
-    {
-        return [];
-    }
 
     /**
      * @returns \SimpleSAML\XMLSecurity\Key\PublicKey[]

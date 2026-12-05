@@ -121,12 +121,6 @@ class MockContainer extends AbstractContainer
         return $this->clock;
     }
 
-    public function getPublicSigningKeysForEntity($entity): array
-    {
-        $ret = [];
-        $ret[] = PEMCertificatesMock::getPublicKey(PEMCertificatesMock::SELFSIGNED_PUBLIC_KEY);
-        return $ret;
-    }
 
     /**
      * @returns \SimpleSAML\XMLSecurity\Key\PublicKey[]
