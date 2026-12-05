@@ -586,26 +586,15 @@ class Assertion extends SignedElement
         }
 
         foreach ($values as $value) {
-            $hasNonTextChildElements = false;
-            foreach ($value->childNodes as $childNode) {
-                /** @var \DOMNode $childNode */
-                if ($childNode->nodeType !== XML_TEXT_NODE) {
-                    $hasNonTextChildElements = true;
-                    break;
-                }
-            }
-
             $type = $value->getAttribute('xsi:type');
-            if ($type === '') {
-                $type = null;
-            }
+            $type = empty($type) ? null : $type;
             $this->attributesValueTypes[$attributeName][] = $type;
 
-            if ($hasNonTextChildElements) {
+            if ($value->childElementCount > 0) {
                 $this->attributes[$attributeName][] = $value->childNodes;
                 continue;
             }
-            
+
             if ($type === 'xs:integer') {
                 $this->attributes[$attributeName][] = (int) $value->textContent;
             } else {
