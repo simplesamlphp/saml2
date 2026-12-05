@@ -9,8 +9,6 @@ use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use SimpleSAML\XMLSecurity\TestUtils\PEMCertificatesMock;
 
-use SimpleSAML\XMLSecurity\TestUtils\PEMCertificatesMock;
-
 use function chmod;
 use function file_put_contents;
 use function strval;
