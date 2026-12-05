@@ -121,8 +121,8 @@ class SOAPClient
         $context = stream_context_create($ctxOpts);
 
         $options = [
-            'uri' => $issuer?->getContent(),
-            'location' => $msg->getDestination(),
+            'uri' => $issuer?->getContent()?->getValue(),
+            'location' => $msg->getDestination()?->getValue(),
             'stream_context' => $context,
         ];
 
