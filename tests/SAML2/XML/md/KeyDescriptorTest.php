@@ -93,8 +93,8 @@ final class KeyDescriptorTest extends TestCase
 
         $this->assertEquals(
             <<<XML
-<md:KeyDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
-  <ds:KeyInfo>
+<md:KeyDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata">
+  <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
     <ds:KeyName>IdentityProvider.com SSO Key</ds:KeyName>
   </ds:KeyInfo>
 </md:KeyDescriptor>
