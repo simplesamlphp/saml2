@@ -42,6 +42,7 @@
         "beste/clock": "~3.0",
         "mockery/mockery": "~1.6",
         "phpunit/phpunit": "^13.3",
+        "simplesamlphp/simplesamlphp": "^3.0@dev",
         "simplesamlphp/simplesamlphp-test-framework": "^2.0"
     },
     "suggest": {
