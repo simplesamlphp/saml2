@@ -233,6 +233,7 @@ final class EntityDescriptorTest extends TestCase
         $entity_idp = C::ENTITY_IDP;
         $entity_other = C::ENTITY_OTHER;
 
+        /** @phpcs ignore-line */
         $document = DOMDocumentFactory::fromString(
             <<<XML
 <md:EntityDescriptor xmlns:md="{$ns_md}" ID="_5A3CHB081" validUntil="2020-02-05T09:39:25Z"
