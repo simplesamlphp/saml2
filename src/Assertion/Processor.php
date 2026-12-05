@@ -11,6 +11,7 @@ use SimpleSAML\SAML2\Assertion\Transformer\TransformerInterface;
 use SimpleSAML\SAML2\Assertion\Validation\AssertionValidator;
 use SimpleSAML\SAML2\Assertion\Validation\SubjectConfirmationValidator;
 use SimpleSAML\SAML2\Configuration\IdentityProvider;
+use SimpleSAML\SAML2\Assertion\Exception\UnencryptedAssertionFoundException;
 use SimpleSAML\SAML2\Response\Exception\InvalidSignatureException;
 use SimpleSAML\SAML2\Response\Exception\UnencryptedAssertionFoundException;
 use SimpleSAML\SAML2\Signature\Validator;
