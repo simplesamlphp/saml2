@@ -229,7 +229,7 @@ final class EntityDescriptorTest extends TestCase
     public function testMarshallingWithAffiliationDescriptor(): void
     {
         $ns_md = C::NS_MD;
-        $ns_mdrpi = C::NS_MDRPI;
+        $mdrpi = C::NS_MDRPI;
         $entity_idp = C::ENTITY_IDP;
         $entity_other = C::ENTITY_OTHER;
 
@@ -238,7 +238,7 @@ final class EntityDescriptorTest extends TestCase
 <md:EntityDescriptor xmlns:md="{$ns_md}" ID="_5A3CHB081" validUntil="2020-02-05T09:39:25Z"
     cacheDuration="P2Y6M5DT12H35M30S" entityID="{$entity_idp}">
   <md:Extensions>
-    <mdrpi:PublicationInfo xmlns:mdrpi="{$ns_mdrpi}" publisher="http://publisher.ra/" creationInstant="2020-02-03T13:46:24Z">
+    <mdrpi:PublicationInfo xmlns:mdrpi="{$mdrpi}" publisher="http://publisher.ra/" creationInstant="2020-02-03T13:46:24Z">
       <mdrpi:UsagePolicy xml:lang="en">http://publisher.ra/policy.txt</mdrpi:UsagePolicy>
     </mdrpi:PublicationInfo>
   </md:Extensions>
