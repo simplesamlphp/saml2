@@ -31,7 +31,7 @@ use function strval;
  *
  * @package simplesamlphp/saml2
  */
-#[Group('saml')]
+#[Group('samlp')]
 #[CoversClass(NameIDMappingRequest::class)]
 #[CoversClass(AbstractRequest::class)]
 #[CoversClass(AbstractMessage::class)]

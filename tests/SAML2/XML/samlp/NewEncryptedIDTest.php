@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SimpleSAML\Test\SAML2\XML\saml;
+namespace SimpleSAML\Test\SAML2\XML\samlp;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -47,7 +47,7 @@ use function strval;
  *
  * @package simplesamlphp/saml2
  */
-#[Group('saml')]
+#[Group('samlp')]
 #[CoversClass(NewEncryptedID::class)]
 #[CoversClass(AbstractEncryptedElement::class)]
 final class NewEncryptedIDTest extends TestCase

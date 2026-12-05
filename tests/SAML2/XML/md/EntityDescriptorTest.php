@@ -235,10 +235,10 @@ final class EntityDescriptorTest extends TestCase
 
         $document = DOMDocumentFactory::fromString(
             <<<XML
-<md:EntityDescriptor xmlns:md="{$ns_md}" xmlns:mdrpi="{$ns_mdrpi}" ID="_5A3CHB081" validUntil="2020-02-05T09:39:25Z"
+<md:EntityDescriptor xmlns:md="{$ns_md}" ID="_5A3CHB081" validUntil="2020-02-05T09:39:25Z"
     cacheDuration="P2Y6M5DT12H35M30S" entityID="{$entity_idp}">
   <md:Extensions>
-    <mdrpi:PublicationInfo publisher="http://publisher.ra/" creationInstant="2020-02-03T13:46:24Z">
+    <mdrpi:PublicationInfo xmlns:mdrpi="{$ns_mdrpi}" publisher="http://publisher.ra/" creationInstant="2020-02-03T13:46:24Z">
       <mdrpi:UsagePolicy xml:lang="en">http://publisher.ra/policy.txt</mdrpi:UsagePolicy>
     </mdrpi:PublicationInfo>
   </md:Extensions>
@@ -474,17 +474,13 @@ XML
             $entityDescriptor->getAdditionalMetadataLocation()[1],
         );
 
-        // Normalize both documents before comparing
         $expectedDoc = DOMDocumentFactory::fromString(
             $xmlRepresentation->saveXML($xmlRepresentation->documentElement),
         );
-        $expected = DOMDocumentFactory::normalizeDocument($expectedDoc);
-
         $actualDoc = DOMDocumentFactory::fromString((string) $entityDescriptor);
-        $actual = DOMDocumentFactory::normalizeDocument($actualDoc);
 
         // Compare normalized XML
-        $this->assertXmlStringEqualsXmlString($expected->saveXML(), $actual->saveXML());
+        $this->assertXmlStringEqualsXmlString($expectedDoc->saveXML(), $actualDoc->saveXML());
     }
 
 
