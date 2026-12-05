@@ -44,7 +44,7 @@ abstract class AbstractChainedValidator implements ChainedValidator
         $lastException = null;
         foreach ($pemCandidates as $index => $candidateKey) {
             $cert = new X509(PEM::fromString($candidateKey->getCertificate()));
-            $verifier = (new SignatureAlgorithmFactory([]))->getAlgorithm(
+            $verifier = (new SignatureAlgorithmFactory())->getAlgorithm(
                 $element->getSignature()?->getSignedInfo()->getSignatureMethod()->getAlgorithm(),
                 $cert->getPublicKey(),
             );
