@@ -590,7 +590,7 @@ class Assertion extends SignedElement
             $type = empty($type) ? null : $type;
             $this->attributesValueTypes[$attributeName][] = $type;
 
-            if ($value->childElementCount > 0) {
+            if (self::getChildElementCount($value)) {
                 $this->attributes[$attributeName][] = $value->childNodes;
                 continue;
             }
@@ -601,6 +601,20 @@ class Assertion extends SignedElement
                 $this->attributes[$attributeName][] = trim($value->textContent);
             }
         }
+    }
+
+
+    /**
+     */
+    private static function getChildElementCount(DOMNode $node): int
+    {
+        $count = 0;
+        foreach ($node->childNodes as $child) {
+            if ($child->nodeType === XML_ELEMENT_NODE) {
+                $count++;
+            }
+        }
+        return $count;
     }
 
 
