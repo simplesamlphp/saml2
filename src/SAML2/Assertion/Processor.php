@@ -14,6 +14,7 @@ use SAML2\Assertion\Validation\SubjectConfirmationValidator;
 use SAML2\Configuration\IdentityProvider;
 use SAML2\EncryptedAssertion;
 use SAML2\Response\Exception\InvalidSignatureException;
+use SAML2\Response\Exception\UnencryptedAssertionFoundException;
 use SAML2\Signature\Validator;
 use SAML2\Utilities\ArrayCollection;
 
@@ -96,6 +97,9 @@ class Processor
             if ($assertion instanceof EncryptedAssertion) {
                 $decrypted->add($this->decryptAssertion($assertion));
             } elseif ($assertion instanceof Assertion) {
+                if ($this->decrypter->isEncryptionRequired()) {
+                    throw new UnencryptedAssertionFoundException('The assertion should be encrypted, but it was not');
+                }
                 $decrypted->add($assertion);
             } else {
                 throw new InvalidAssertionException('The assertion must be of type: EncryptedAssertion or Assertion');
