@@ -64,7 +64,7 @@ class ProcessorReuseTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
     {
         $processor = new Processor(new \Psr\Log\NullLogger());
 
-        $this->process($processor, $this->getResponseSignedWith(CertificatesMock::getPrivateKey()));
+        $this->process($processor, $this->getResponseSignedWith(CertificatesMock::getPrivateKeySha256()));
 
         $this->expectException(UnsignedResponseException::class);
         $this->process($processor, $this->getUnsignedResponse());
