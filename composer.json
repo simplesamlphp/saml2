@@ -31,10 +31,10 @@
         "psr/clock": "~1.0",
         "psr/http-message": "~2.0",
         "psr/log": "~3.0",
-        "simplesamlphp/assert": "~3.0",
-        "simplesamlphp/xml-common": "dev-bugfix/no-normalization",
-        "simplesamlphp/xml-security": "dev-bugfix/no-normalization",
-        "simplesamlphp/xml-soap": "dev-bugfix/no-normalization"
+        "simplesamlphp/assert": "^3.0",
+        "simplesamlphp/xml-common": "^3.2",
+        "simplesamlphp/xml-security": "^3.3",
+        "simplesamlphp/xml-soap": "^3.1"
     },
     "require-dev": {
         "ext-intl": "*",
@@ -42,7 +42,7 @@
         "beste/clock": "~3.0",
         "mockery/mockery": "~1.6",
         "phpunit/phpunit": "^13.3",
-        "simplesamlphp/simplesamlphp-test-framework": "~2.0"
+        "simplesamlphp/simplesamlphp-test-framework": "^2.0"
     },
     "suggest": {
         "ext-soap": "*"
