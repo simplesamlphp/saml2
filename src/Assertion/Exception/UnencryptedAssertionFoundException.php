@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SimpleSAML\SAML2\Response\Exception;
+namespace SimpleSAML\SAML2\Assertion\Exception;
 
 use RuntimeException;
 use Throwable;
