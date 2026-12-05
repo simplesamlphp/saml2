@@ -36,7 +36,7 @@ final class XmlSignatureWrappingTest extends TestCase
     {
         self::$containerBackup = ContainerSingleton::getInstance();
 
-        $container->setBlacklistedAlgorithms(null);
+        $container = clone self::$containerBackup;
         $container->setBlacklistedAlgorithms(null);
         ContainerSingleton::setContainer($container);
 
