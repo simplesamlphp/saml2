@@ -208,6 +208,15 @@ abstract class AbstractContainer
     }
 
     /**
+     * @returns \SimpleSAML\XMLSecurity\Key\PublicKey[]
+     */
+    public function getPublicSigningKeysForEntity(string $entity): array
+    {
+        return [];
+    }
+
+
+    /**
      * A limit on how much data can be returned gzinflate() when processing a message.
      *
      * @return int max bytes to decode before considering the message an attack
