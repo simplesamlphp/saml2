@@ -86,7 +86,8 @@ final class ProcessorTest extends MockeryTestCase
         foreach ($testData as $assertions) {
             self::$decrypter
                 ->shouldReceive('decrypt')
-                ->andReturn($assertion);
+                ->andReturn($assertion)
+                ->shouldReceive('isEncryptionRequired');
 
             $collection = new ArrayCollection($assertions);
             $result = self::$processor->decryptAssertions($collection);
