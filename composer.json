@@ -6,15 +6,17 @@
     "authors": [
         {
             "name": "Andreas Åkre Solberg",
-            "email": "andreas.solberg@uninett.no"
+            "role": "Former developer"
         },
         {
             "name": "Jaime Pérez Crespo",
-            "email": "jaime.perez@uninett.no"
+            "role": "Former developer"
         },
         {
             "name": "Tim van Dijen",
-            "email": "tvdijen@gmail.com"
+            "email": "tvdijen@gmail.com",
+            "homepage": "https://www.buymeacoffee.com/tvdijen",
+            "role": "Main developer"
         }
     ],
     "require": {
