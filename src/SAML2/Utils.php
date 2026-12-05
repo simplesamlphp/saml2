@@ -54,6 +54,7 @@ class Utils
     {
         /* Create an XML security object. */
         $objXMLSecDSig = new XMLSecurityDSig();
+        $objXMLSecDSig->enableLegacyMode();
 
         /* Both SAML messages and SAML assertions use the 'ID' attribute. */
         $objXMLSecDSig->idKeys[] = 'ID';
@@ -412,6 +413,9 @@ class Utils
     ): DOMElement {
         $enc = new XMLSecEnc();
 
+        // Enable support for RSA 1.5 in the library. If it's blacklisted, we will throw an exception below.
+        $enc->enableLegacyMode();
+
         $enc->setNode($encryptedData);
         $enc->type = $encryptedData->getAttribute("Type");
 
@@ -419,9 +423,6 @@ class Utils
         if (!$symmetricKey) {
             throw new Exception('Could not locate key algorithm in encrypted data.');
         }
-
-        // Enable support for RSA 1.5 in the library. If it's blacklisted, we will throw an exception below.
-        $enc->allowRSA15KeyTransport = true;
 
         $symmetricKeyInfo = $enc->locateKeyInfo($symmetricKey);
         if (!$symmetricKeyInfo) {

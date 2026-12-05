@@ -1184,7 +1184,7 @@ XML;
 
         $assertion = new Assertion($doc->firstChild);
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Unable to validate Signature');
+        $this->expectExceptionMessage('Cannot verify signature: Expected an RSA key');
         $assertion->validate($publicKey);
     }
 

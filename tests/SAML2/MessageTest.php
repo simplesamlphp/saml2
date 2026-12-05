@@ -47,7 +47,7 @@ AUTHNREQUEST
 
         $signedMessage = Message::fromXML($unsignedMessage->toSignedXML());
 
-        $this->assertEquals($privateKey->getAlgorith(), $signedMessage->getSignatureMethod());
+        $this->assertEquals($privateKey->getAlgorithm(), $signedMessage->getSignatureMethod());
     }
 
 
@@ -152,7 +152,7 @@ AUTHNREQUEST
 
         $signedMessage = Message::fromXML($unsignedMessage->toSignedXML());
 
-        $this->assertEquals($privateKey->getAlgorith(), $signedMessage->getSignatureMethod());
+        $this->assertEquals($privateKey->getAlgorithm(), $signedMessage->getSignatureMethod());
     }
 
 
