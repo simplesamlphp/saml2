@@ -62,7 +62,7 @@ final class AttributeTest extends TestCase
 
         $container = new MockContainer();
         $container->setClock(self::$containerBackup->getClock());
-        $container->setBlacklistedAlgorithms(null);
+        $container->setBlacklistedEncryptionAlgorithms(null);
         ContainerSingleton::setContainer($container);
     }
 

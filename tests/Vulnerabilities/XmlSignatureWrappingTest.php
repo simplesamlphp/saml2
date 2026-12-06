@@ -7,6 +7,9 @@ namespace SimpleSAML\Test\SAML2\Vulnerabilities;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
+use SimpleSAML\SAML2\Compat\AbstractContainer;
+use SimpleSAML\SAML2\Compat\ContainerSingleton;
+use SimpleSAML\SAML2\Compat\MockContainer;
 use SimpleSAML\SAML2\Configuration\IdentityProvider;
 use SimpleSAML\SAML2\Signature\Validator;
 use SimpleSAML\SAML2\XML\saml\Assertion;
@@ -26,16 +29,34 @@ final class XmlSignatureWrappingTest extends TestCase
     /** @var \SimpleSAML\SAML2\Configuration\IdentityProvider */
     private static IdentityProvider $identityProviderConfiguration;
 
+    /** @var \SimpleSAML\SAML2\Compat\AbstractContainer */
+    private static AbstractContainer $containerBackup;
+
 
     /**
      */
     public static function setUpBeforeClass(): void
     {
+        self::$containerBackup = ContainerSingleton::getInstance();
+
+        $container = new MockContainer();
+        $container->setBlacklistedSignatureAlgorithms([]);
+        $container->setClock(self::$containerBackup->getClock());
+        ContainerSingleton::setContainer($container);
+
         self::$signatureValidator = new Validator(new NullLogger());
 
         self::$identityProviderConfiguration = new IdentityProvider(
             ['certificateData' => PEMCertificatesMock::getPlainCertificateContents(PEMCertificatesMock::CERTIFICATE)],
         );
+    }
+
+
+    /**
+     */
+    public static function tearDownAfterClass(): void
+    {
+        ContainerSingleton::setContainer(self::$containerBackup);
     }
 
 

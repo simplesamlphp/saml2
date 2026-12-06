@@ -51,7 +51,7 @@ final class HTTPRedirectTest extends TestCase
         self::$containerBackup = ContainerSingleton::getInstance();
 
         $container = new MockContainer();
-        $container->setBlacklistedAlgorithms([]);
+        $container->setBlacklistedEncryptionAlgorithms([]);
         $container->setClock(self::$containerBackup->getClock());
         ContainerSingleton::setContainer($container);
 
