@@ -50,6 +50,9 @@ use function getcwd;
  */
 final class NameIdDecryptionTransformerTest extends TestCase
 {
+    /** @var \SimpleSAML\SAML2\Compat\AbstractContainer */
+    protected static AbstractContainer $containerBackup;
+
     /** @var \Psr\Clock\ClockInterface */
     protected static ClockInterface $clock;
 
@@ -86,13 +89,14 @@ final class NameIdDecryptionTransformerTest extends TestCase
      */
     public static function setUpBeforeClass(): void
     {
-        self::$clock = Utils::getContainer()->getClock();
+        self::$containerBackup = ContainerSingleton::getInstance();
 
         $container = new MockContainer();
         $container->setClock(self::$containerBackup->getClock());
         $container->setBlacklistedEncryptionAlgorithms(null);
         ContainerSingleton::setContainer($container);
 
+        self::$clock = $container->getClock();
         self::$logger = new NullLogger();
         self::$validator = new Validator(self::$logger);
         self::$destination = new Destination(C::ENTITY_SP);
@@ -163,6 +167,14 @@ final class NameIdDecryptionTransformerTest extends TestCase
         );
 
         self::$document = $assertion->toXML()->ownerDocument;
+    }
+
+
+    /**
+     */
+    public static function tearDownAfterClass(): void
+    {
+        ContainerSingleton::setContainer(self::$containerBackup);
     }
 
 
