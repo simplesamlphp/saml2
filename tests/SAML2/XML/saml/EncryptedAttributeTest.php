@@ -57,7 +57,7 @@ final class EncryptedAttributeTest extends TestCase
 
         $container = new MockContainer();
         $container->setClock(self::$containerBackup->getClock());
-        $container->setBlacklistedEncryptionAlgorithms(null);
+        $container->setBlacklistedEncryptionAlgorithms([]);
         ContainerSingleton::setContainer($container);
     }
 

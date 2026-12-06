@@ -169,7 +169,7 @@ final class LogoutRequestTest extends TestCase
     public function testUnmarshalling(): void
     {
         $container = ContainerSingleton::getInstance();
-        $container->setBlacklistedEncryptionAlgorithms(null);
+        $container->setBlacklistedEncryptionAlgorithms([]);
 
         $logoutRequest = LogoutRequest::fromXML(self::$xmlRepresentation->documentElement);
         $issuer = $logoutRequest->getIssuer();

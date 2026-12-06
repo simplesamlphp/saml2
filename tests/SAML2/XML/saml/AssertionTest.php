@@ -98,7 +98,7 @@ final class AssertionTest extends TestCase
         );
 
         $container = new MockContainer();
-        $container->setBlacklistedEncryptionAlgorithms(null);
+        $container->setBlacklistedEncryptionAlgorithms([]);
         $container->setClock(self::$clock);
         ContainerSingleton::setContainer($container);
     }

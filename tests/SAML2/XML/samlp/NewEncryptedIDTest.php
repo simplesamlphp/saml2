@@ -76,7 +76,7 @@ final class NewEncryptedIDTest extends TestCase
 
         $container = new MockContainer();
         $container->setClock(self::$containerBackup->getClock());
-        $container->setBlacklistedEncryptionAlgorithms(null);
+        $container->setBlacklistedEncryptionAlgorithms([]);
         $container->registerExtensionHandler(CustomBaseID::class);
         ContainerSingleton::setContainer($container);
     }

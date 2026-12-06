@@ -94,7 +94,7 @@ final class NameIdDecryptionTransformerTest extends TestCase
 
         $container = new MockContainer();
         $container->setClock(self::$containerBackup->getClock());
-        $container->setBlacklistedEncryptionAlgorithms(null);
+        $container->setBlacklistedEncryptionAlgorithms([]);
         ContainerSingleton::setContainer($container);
 
         self::$clock = $container->getClock();
