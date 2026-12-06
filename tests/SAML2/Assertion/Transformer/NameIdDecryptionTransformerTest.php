@@ -14,6 +14,7 @@ use Psr\Log\NullLogger;
 use SimpleSAML\SAML2\Assertion\Processor;
 use SimpleSAML\SAML2\Assertion\ProcessorBuilder;
 use SimpleSAML\SAML2\Compat\ContainerSingleton;
+use SimpleSAML\SAML2\Compat\MockContainer;
 use SimpleSAML\SAML2\Configuration\Destination;
 use SimpleSAML\SAML2\Configuration\IdentityProvider;
 use SimpleSAML\SAML2\Configuration\PrivateKey;
@@ -87,8 +88,10 @@ final class NameIdDecryptionTransformerTest extends TestCase
     {
         self::$clock = Utils::getContainer()->getClock();
 
-        $container = ContainerSingleton::getInstance();
-        $container->setBlacklistedAlgorithms(null);
+        $container = new MockContainer();
+        $container->setClock(self::$containerBackup->getClock());
+        $container->setBlacklistedEncryptionAlgorithms(null);
+        ContainerSingleton::setContainer($container);
 
         self::$logger = new NullLogger();
         self::$validator = new Validator(self::$logger);
