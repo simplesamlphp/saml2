@@ -13,7 +13,7 @@ use SimpleSAML\XMLSecurity\Constants as C;
 use SimpleSAML\XMLSecurity\TestUtils\PEMCertificatesMock;
 
 $container = new MockContainer();
-$container->setBlacklistedAlgorithms(null);
+$container->setBlacklistedEncryptionAlgorithms(null);
 ContainerSingleton::setContainer($container);
 
 $encryptor = (new KeyTransportAlgorithmFactory())->getAlgorithm(
