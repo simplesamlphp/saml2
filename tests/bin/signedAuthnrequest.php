@@ -3,8 +3,6 @@
 
 require_once(dirname(__FILE__, 3) . '/vendor/autoload.php');
 
-use SimpleSAML\SAML2\Compat\ContainerSingleton;
-use SimpleSAML\SAML2\Compat\MockContainer;
 use SimpleSAML\SAML2\Type\SAMLAnyURIValue;
 use SimpleSAML\SAML2\Type\SAMLDateTimeValue;
 use SimpleSAML\SAML2\Type\SAMLStringValue;
@@ -16,10 +14,6 @@ use SimpleSAML\XML\Type\IDValue;
 use SimpleSAML\XMLSecurity\Alg\Signature\SignatureAlgorithmFactory;
 use SimpleSAML\XMLSecurity\Constants as C;
 use SimpleSAML\XMLSecurity\TestUtils\PEMCertificatesMock;
-
-$container = new MockContainer();
-$container->setBlacklistedAlgorithms(null);
-ContainerSingleton::setContainer($container);
 
 $signer = (new SignatureAlgorithmFactory())->getAlgorithm(
     C::SIG_RSA_SHA256,
