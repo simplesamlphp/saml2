@@ -75,7 +75,7 @@ final class EncryptedIDTest extends TestCase
 
         $container = new MockContainer();
         $container->setClock(self::$containerBackup->getClock());
-        $container->setBlacklistedAlgorithms(null);
+        $container->setBlacklistedEncryptionAlgorithms(null);
         $container->registerExtensionHandler(CustomBaseID::class);
         ContainerSingleton::setContainer($container);
     }
@@ -258,7 +258,7 @@ final class EncryptedIDTest extends TestCase
         // Remove registration by using a clean container
         $container = new MockContainer();
         $container->setClock(self::$containerBackup->getClock());
-        $container->setBlacklistedAlgorithms(null);
+        $container->setBlacklistedEncryptionAlgorithms(null);
         ContainerSingleton::setContainer($container);
 
         // test a custom BaseID that's unregistered
