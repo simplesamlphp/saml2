@@ -94,7 +94,7 @@ class MockContainer extends AbstractContainer
     /**
      * @inheritDoc
      */
-    public function setBlacklistedEncryptionAlgorithms(?array $algos): void
+    public function setBlacklistedEncryptionAlgorithms(array $algos): void
     {
         $this->blacklistedEncryptionAlgorithms = $algos;
     }
@@ -103,7 +103,7 @@ class MockContainer extends AbstractContainer
     /**
      * @inheritDoc
      */
-    public function setBlacklistedSignatureAlgorithms(?array $algos): void
+    public function setBlacklistedSignatureAlgorithms(array $algos): void
     {
         $this->blacklistedSignatureAlgorithms = $algos;
     }

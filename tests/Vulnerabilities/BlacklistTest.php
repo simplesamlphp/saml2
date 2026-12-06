@@ -23,9 +23,9 @@ use SimpleSAML\XMLSecurity\TestUtils\PEMCertificatesMock;
 #[Group('vulnerabilities')]
 final class BlacklistTest extends TestCase
 {
-    private static ?array $encBlacklist;
+    private static array $encBlacklist;
 
-    private static ?array $sigBlacklist;
+    private static array $sigBlacklist;
 
     private static SymmetricKey $symKey;
 
