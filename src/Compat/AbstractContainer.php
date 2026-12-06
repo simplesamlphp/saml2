@@ -26,14 +26,14 @@ abstract class AbstractContainer
     /** @var array */
     protected array $extRegistry = [];
 
-    /** @var array|null */
-    protected ?array $blacklistedEncryptionAlgorithms = [
+    /** @var array */
+    protected array $blacklistedEncryptionAlgorithms = [
         ...EncryptionAlgorithmFactory::DEFAULT_BLACKLIST,
         ...KeyTransportAlgorithmFactory::DEFAULT_BLACKLIST,
     ];
 
-    /** @var array|null */
-    protected ?array $blacklistedSignatureAlgorithms = [
+    /** @var array */
+    protected array $blacklistedSignatureAlgorithms = [
         ...SignatureAlgorithmFactory::DEFAULT_BLACKLIST,
     ];
 
@@ -41,10 +41,10 @@ abstract class AbstractContainer
     /**
      * Get the list of algorithms that are blacklisted for any encryption operation.
      *
-     * @return string[]|null An array with all algorithm identifiers that are blacklisted, or null if we want to use the
+     * @return string[] An array with all algorithm identifiers that are blacklisted, or null if we want to use the
      * defaults.
      */
-    public function getBlacklistedEncryptionAlgorithms(): ?array
+    public function getBlacklistedEncryptionAlgorithms(): array
     {
         return $this->blacklistedEncryptionAlgorithms;
     }
@@ -53,10 +53,10 @@ abstract class AbstractContainer
     /**
      * Get the list of algorithms that are blacklisted for any signature operation.
      *
-     * @return string[]|null An array with all algorithm identifiers that are blacklisted, or null if we want to use the
+     * @return string[] An array with all algorithm identifiers that are blacklisted, or null if we want to use the
      * defaults.
      */
-    public function getBlacklistedSignatureAlgorithms(): ?array
+    public function getBlacklistedSignatureAlgorithms(): array
     {
         return $this->blacklistedSignatureAlgorithms;
     }
@@ -131,15 +131,6 @@ abstract class AbstractContainer
 
         return null;
     }
-
-
-    /**
-     * Set the list of algorithms that are blacklisted for any encryption operation.
-     *
-     * @param string[]|null $algos An array with all algorithm identifiers that are blacklisted,
-     *   or null if we want to use the defaults.
-     */
-    abstract public function setBlacklistedAlgorithms(?array $algos): void;
 
 
     /**

@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Clock\ClockInterface;
 use SimpleSAML\SAML2\Compat\AbstractContainer;
 use SimpleSAML\SAML2\Compat\ContainerSingleton;
+use SimpleSAML\SAML2\Compat\MockContainer;
 use SimpleSAML\SAML2\Exception\Protocol\RequestVersionTooLowException;
 use SimpleSAML\SAML2\Type\DomainValue;
 use SimpleSAML\SAML2\Type\EntityIDValue;
@@ -96,8 +97,9 @@ final class AssertionTest extends TestCase
             dirname(__FILE__, 4) . '/resources/xml/saml_Assertion.xml',
         );
 
-        $container = clone self::$containerBackup;
-        $container->setBlacklistedAlgorithms(null);
+        $container = new MockContainer();
+        $container->setBlacklistedEncryptionAlgorithms([]);
+        $container->setClock(self::$clock);
         ContainerSingleton::setContainer($container);
     }
 
