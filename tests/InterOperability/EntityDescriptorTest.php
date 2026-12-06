@@ -80,7 +80,7 @@ final class EntityDescriptorTest extends TestCase
                     'Expected an X509Certificate in the Signature KeyInfo',
                 );
 
-                $ed->verify($verifier);
+                $verified = $ed->verify($verifier);
             }
 
             $this->assertTrue($shouldPass);
