@@ -305,9 +305,6 @@ AUTHNREQUEST;
 
     public function testThatAnEncryptedNameIdCanBeDecrypted(): void
     {
-//        $container = new MockContainer();
-//        $container->setBlacklistedAlgorithms(null);
-
         $xmlRepresentation = DOMDocumentFactory::fromFile(
             dirname(__FILE__, 4) . '/resources/xml/authnrequest/authnrequest_encryptedid.xml',
         );
