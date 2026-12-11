@@ -8,6 +8,7 @@ use Dom;
 use Exception;
 use OpenSSLAsymmetricKey;
 use SimpleSAML\Configuration;
+use SimpleSAML\SAML2\Assert\Assert;
 use SimpleSAML\SAML2\Compat\ContainerSingleton;
 use SimpleSAML\SAML2\XML\samlp\AbstractMessage;
 use SimpleSAML\SAML2\XML\samlp\MessageFactory;
@@ -163,6 +164,7 @@ class SOAPClient
         Utils::getContainer()->debugMessage($soapresponsexml, 'in');
 
         $dom = DOMDocumentFactory::fromString($soapresponsexml);
+        Assert::assertSafeXml($dom->documentElement);
         $env = Envelope::fromXML($dom->documentElement);
         /** @var \Dom\XMLDocument $ownerDocument */
         $ownerDocument = $env->toXML()->ownerDocument;

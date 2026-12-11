@@ -8,6 +8,7 @@ use Exception;
 use Nyholm\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use SimpleSAML\SAML2\Assert\Assert;
 use SimpleSAML\SAML2\Binding;
 use SimpleSAML\SAML2\Exception\Protocol\UnsupportedBindingException;
 use SimpleSAML\SAML2\Type\SAMLAnyURIValue;
@@ -101,6 +102,7 @@ class SOAP extends Binding implements SynchronousBindingInterface
         }
 
         $document = DOMDocumentFactory::fromString($postText);
+        Assert::assertSafeXml($document->documentElement);
         /** @var \Dom\Node $xml */
         $xml = $document->firstChild;
         Utils::getContainer()->debugMessage($document->documentElement, 'in');

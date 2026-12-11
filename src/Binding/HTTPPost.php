@@ -102,6 +102,7 @@ class HTTPPost extends Binding implements AsynchronousBindingInterface, RelaySta
         $msgStr = DOMDocumentFactory::fromString($msgStr)->saveXML();
 
         $document = DOMDocumentFactory::fromString($msgStr);
+        Assert::assertSafeXml($document->documentElement);
         Utils::getContainer()->debugMessage($document->documentElement, 'in');
 
         $msg = MessageFactory::fromXML($document->documentElement);

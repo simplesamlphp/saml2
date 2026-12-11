@@ -174,6 +174,7 @@ class HTTPRedirect extends Binding implements AsynchronousBindingInterface, Rela
         }
 
         $document = DOMDocumentFactory::fromString($message);
+        Assert::assertSafeXml($document->documentElement);
         Utils::getContainer()->debugMessage($document->documentElement, 'in');
         $message = MessageFactory::fromXML($document->documentElement);
 
