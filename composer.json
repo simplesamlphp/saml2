@@ -14,10 +14,10 @@
         "ext-dom": "*",
         "ext-zlib": "*",
 
-        "psr/log": "^2.0 || ^3.0",
+        "psr/log": "^3.0",
         "robrichards/xmlseclibs": " ^5.0",
-        "simplesamlphp/xml-common": "^2.7",
-        "webmozart/assert": "^2.0"
+        "simplesamlphp/xml-common": "^2.8",
+        "webmozart/assert": "^2.6"
     },
     "require-dev": {
         "mockery/mockery": "~1.6",
@@ -36,7 +36,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "v4.20.x-dev"
+            "dev-master": "v4.21.x-dev"
         }
     },
     "config": {
