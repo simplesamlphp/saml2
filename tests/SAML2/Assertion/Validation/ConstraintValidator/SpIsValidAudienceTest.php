@@ -51,7 +51,7 @@ final class SpIsValidAudienceTest extends MockeryTestCase
     /** @var \SimpleSAML\SAML2\XML\saml\Subject */
     private static Subject $subject;
 
-    /** @var \Mockery\MockInterface */
+    /** @var \SimpleSAML\SAML2\Configuration\ServiceProvider&\Mockery\MockInterface */
     private MockInterface $serviceProvider;
 
     /** @var \Psr\Clock\ClockInterface */
@@ -108,6 +108,7 @@ final class SpIsValidAudienceTest extends MockeryTestCase
      */
     public function setUp(): void
     {
+        parent::setUp();
         $this->serviceProvider = Mockery::mock(ServiceProvider::class);
     }
 
@@ -163,6 +164,129 @@ final class SpIsValidAudienceTest extends MockeryTestCase
 
         $this->assertFalse($result->isValid());
         $this->assertCount(1, $result->getErrors());
+    }
+
+
+    /**
+     */
+    #[Group('assertion-validation')]
+    public function testIfTheSpEntityIdIsNotInAllAudienceRestrictionTheAssertionIsInvalid(): void
+    {
+        // Create an assertion
+        $assertion = new Assertion(
+            id: IDValue::fromString('abc123'),
+            subject: self::$subject,
+            issuer: self::$issuer,
+            issueInstant: SAMLDateTimeValue::fromDateTime(self::$clock->now()),
+            conditions: new Conditions(
+                null,
+                null,
+                [],
+                [
+                    new AudienceRestriction([
+                        new Audience(SAMLAnyURIValue::fromString(C::ENTITY_SP)),
+                        new Audience(SAMLAnyURIValue::fromString(C::ENTITY_URN)),
+                    ]),
+                    new AudienceRestriction([
+                        new Audience(SAMLAnyURIValue::fromString(C::ENTITY_URN)),
+                    ]),
+                ],
+            ),
+            statements: [self::$authnStatement],
+        );
+
+        $this->serviceProvider->shouldReceive('getEntityId')->andReturn(C::ENTITY_SP);
+
+        $validator = new SpIsValidAudience();
+        $validator->setServiceProvider($this->serviceProvider);
+        $result    = new Result();
+
+        $validator->validate($assertion, $result);
+
+        $this->assertFalse($result->isValid());
+        $this->assertCount(1, $result->getErrors());
+    }
+
+
+    /**
+     */
+    #[Group('assertion-validation')]
+    public function testIfTheSpEntityIdIsNotInEveryAudienceRestrictionTheAssertionIsInvalid(): void
+    {
+        // Create an assertion
+        $assertion = new Assertion(
+            id: IDValue::fromString('abc123'),
+            subject: self::$subject,
+            issuer: self::$issuer,
+            issueInstant: SAMLDateTimeValue::fromDateTime(self::$clock->now()),
+            conditions: new Conditions(
+                null,
+                null,
+                [],
+                [
+                    new AudienceRestriction([
+                        new Audience(SAMLAnyURIValue::fromString(C::ENTITY_OTHER)),
+                    ]),
+                    new AudienceRestriction([
+                        new Audience(SAMLAnyURIValue::fromString(C::ENTITY_URN)),
+                    ]),
+                ],
+            ),
+            statements: [self::$authnStatement],
+        );
+
+        $this->serviceProvider->shouldReceive('getEntityId')->andReturn(C::ENTITY_SP);
+
+        $validator = new SpIsValidAudience();
+        $validator->setServiceProvider($this->serviceProvider);
+        $result    = new Result();
+
+        $validator->validate($assertion, $result);
+
+        $this->assertFalse($result->isValid());
+        $this->assertCount(2, $result->getErrors());
+    }
+
+
+    /**
+     */
+    #[Group('assertion-validation')]
+    public function testIfTheSpEntityIdIsInEveryAudienceRestrictionTheAssertionIsValid(): void
+    {
+        // Create an assertion
+        $assertion = new Assertion(
+            id: IDValue::fromString('abc123'),
+            subject: self::$subject,
+            issuer: self::$issuer,
+            issueInstant: SAMLDateTimeValue::fromDateTime(self::$clock->now()),
+            conditions: new Conditions(
+                null,
+                null,
+                [],
+                [
+                    new AudienceRestriction([
+                        new Audience(SAMLAnyURIValue::fromString(C::ENTITY_SP)),
+                        new Audience(SAMLAnyURIValue::fromString(C::ENTITY_OTHER)),
+                    ]),
+                    new AudienceRestriction([
+                        new Audience(SAMLAnyURIValue::fromString(C::ENTITY_SP)),
+                        new Audience(SAMLAnyURIValue::fromString(C::ENTITY_URN)),
+                    ]),
+                ],
+            ),
+            statements: [self::$authnStatement],
+        );
+
+        $this->serviceProvider->shouldReceive('getEntityId')->andReturn(C::ENTITY_SP);
+
+        $validator = new SpIsValidAudience();
+        $validator->setServiceProvider($this->serviceProvider);
+        $result    = new Result();
+
+        $validator->validate($assertion, $result);
+
+        $this->assertTrue($result->isValid());
+        $this->assertCount(0, $result->getErrors());
     }
 
 
