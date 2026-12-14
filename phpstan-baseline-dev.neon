@@ -31,12 +31,6 @@ parameters:
 			path: tests/SAML2/Assertion/Validation/AssertionValidatorTest.php
 
 		-
-			message: '#^Parameter \#1 \$serviceProvider of method SimpleSAML\\SAML2\\Assertion\\Validation\\ConstraintValidator\\SpIsValidAudience\:\:setServiceProvider\(\) expects SimpleSAML\\SAML2\\Configuration\\ServiceProvider, Mockery\\MockInterface given\.$#'
-			identifier: argument.type
-			count: 3
-			path: tests/SAML2/Assertion/Validation/ConstraintValidator/SpIsValidAudienceTest.php
-
-		-
 			message: '#^Parameter \#1 \$response of class SimpleSAML\\SAML2\\Assertion\\Validation\\ConstraintValidator\\SubjectConfirmationResponseToMatches constructor expects SimpleSAML\\SAML2\\XML\\samlp\\Response, Mockery\\MockInterface given\.$#'
 			identifier: argument.type
 			count: 5
