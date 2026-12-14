@@ -55,22 +55,26 @@ class SpIsValidAudience implements
         }
 
         $entityId = $this->serviceProvider->getEntityId();
-
-        $all = [];
         foreach ($audienceRestrictions as $audienceRestriction) {
+            $all = [];
+            $validAudienceRestriction = false;
+
             $audiences = $audienceRestriction->getAudience();
             foreach ($audiences as $audience) {
                 if ($entityId === $audience->getContent()) {
-                    return;
+                    $validAudienceRestriction = true;
+                    break 1;
                 }
                 $all[] = $audience->getContent();
             }
-        }
 
-        $result->addError(sprintf(
-            'The configured Service Provider [%s] is not a valid audience for the assertion. Audiences: [%s]',
-            strval($entityId),
-            implode(', ', $all),
-        ));
+            if ($validAudienceRestriction === false) {
+                $result->addError(sprintf(
+                    'The configured Service Provider [%s] is not a valid audience for the assertion. Audiences: [%s]',
+                    strval($entityId),
+                    implode(', ', $all),
+                ));
+            }
+        }
     }
 }

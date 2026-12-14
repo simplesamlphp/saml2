@@ -26,8 +26,13 @@ parameters:
 			path: tests/SAML2/Assertion/Validation/AssertionValidatorTest.php
 
 		-
-			message: "#^Parameter \\#1 \\$serviceProvider of method SimpleSAML\\\\SAML2\\\\Assertion\\\\Validation\\\\ConstraintValidator\\\\SpIsValidAudience\\:\\:setServiceProvider\\(\\) expects SimpleSAML\\\\SAML2\\\\Configuration\\\\ServiceProvider, Mockery\\\\MockInterface given\\.$#"
+			message: "#^Call to static method fromDateTime\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Assertion\\\\Validation\\\\ConstraintValidator\\\\SAMLDateTimeValue\\.$#"
 			count: 3
+			path: tests/SAML2/Assertion/Validation/ConstraintValidator/SpIsValidAudienceTest.php
+
+		-
+			message: "#^Call to static method fromString\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Assertion\\\\Validation\\\\ConstraintValidator\\\\SAMLAnyURIValue\\.$#"
+			count: 9
 			path: tests/SAML2/Assertion/Validation/ConstraintValidator/SpIsValidAudienceTest.php
 
 		-

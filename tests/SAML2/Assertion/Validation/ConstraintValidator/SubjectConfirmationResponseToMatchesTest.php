@@ -30,6 +30,7 @@ final class SubjectConfirmationResponseToMatchesTest extends MockeryTestCase
      */
     public function setUp(): void
     {
+        parent::setUp();
         $this->response = Mockery::mock(Response::class);
     }
 
