@@ -85,7 +85,7 @@ final class NameIdDecryptionTransformerTest extends TestCase
         self::$clock = Utils::getContainer()->getClock();
 
         $container = ContainerSingleton::getInstance();
-        $container->setBlacklistedAlgorithms(null);
+        $container->setBlacklistedAlgorithms([]);
 
         self::$logger = new NullLogger();
         self::$validator = new Validator(self::$logger);

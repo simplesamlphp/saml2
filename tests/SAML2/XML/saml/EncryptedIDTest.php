@@ -67,7 +67,7 @@ final class EncryptedIDTest extends TestCase
         );
 
         $container = clone self::$containerBackup;
-        $container->setBlacklistedAlgorithms(null);
+        $container->setBlacklistedAlgorithms([]);
         $container->registerExtensionHandler(CustomBaseID::class);
         ContainerSingleton::setContainer($container);
     }
@@ -225,7 +225,7 @@ final class EncryptedIDTest extends TestCase
 
         // Remove registration by using a clean container
         $container = clone self::$containerBackup;
-        $container->setBlacklistedAlgorithms(null);
+        $container->setBlacklistedAlgorithms([]);
         ContainerSingleton::setContainer($container);
 
         // test a custom BaseID that's unregistered

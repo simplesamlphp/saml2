@@ -26,16 +26,6 @@ parameters:
 			path: tests/SAML2/Assertion/Validation/AssertionValidatorTest.php
 
 		-
-			message: "#^Call to static method fromDateTime\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Assertion\\\\Validation\\\\ConstraintValidator\\\\SAMLDateTimeValue\\.$#"
-			count: 3
-			path: tests/SAML2/Assertion/Validation/ConstraintValidator/SpIsValidAudienceTest.php
-
-		-
-			message: "#^Call to static method fromString\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Assertion\\\\Validation\\\\ConstraintValidator\\\\SAMLAnyURIValue\\.$#"
-			count: 9
-			path: tests/SAML2/Assertion/Validation/ConstraintValidator/SpIsValidAudienceTest.php
-
-		-
 			message: "#^Parameter \\#1 \\$response of class SimpleSAML\\\\SAML2\\\\Assertion\\\\Validation\\\\ConstraintValidator\\\\SubjectConfirmationResponseToMatches constructor expects SimpleSAML\\\\SAML2\\\\XML\\\\samlp\\\\Response, Mockery\\\\MockInterface given\\.$#"
 			count: 5
 			path: tests/SAML2/Assertion/Validation/ConstraintValidator/SubjectConfirmationResponseToMatchesTest.php

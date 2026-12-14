@@ -7,7 +7,7 @@ namespace SimpleSAML\Test\SAML2\Vulnerabilities;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
-use SimpleSAML\SAML2\Compat\ContainerSingleton;
+use SimpleSAML\SAML2\Compat\MockContainer;
 use SimpleSAML\XMLSecurity\Alg\Encryption\EncryptionAlgorithmFactory;
 use SimpleSAML\XMLSecurity\Alg\Signature\SignatureAlgorithmFactory;
 use SimpleSAML\XMLSecurity\Constants as C;
@@ -36,7 +36,7 @@ final class BlacklistTest extends TestCase
      */
     public static function setUpBeforeClass(): void
     {
-        $container = ContainerSingleton::getInstance();
+        $container = new MockContainer();
         self::$sigBlacklist = $container->getBlacklistedSignatureAlgorithms();
         self::$encBlacklist = $container->getBlacklistedEncryptionAlgorithms();
 

@@ -52,7 +52,7 @@ final class EncryptedAttributeTest extends TestCase
         );
 
         $container = clone self::$containerBackup;
-        $container->setBlacklistedAlgorithms(null);
+        $container->setBlacklistedAlgorithms([]);
         ContainerSingleton::setContainer($container);
     }
 

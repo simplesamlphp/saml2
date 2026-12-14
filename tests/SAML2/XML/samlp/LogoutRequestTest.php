@@ -145,7 +145,7 @@ final class LogoutRequestTest extends TestCase
     public function testUnmarshalling(): void
     {
         $container = ContainerSingleton::getInstance();
-        $container->setBlacklistedAlgorithms(null);
+        $container->setBlacklistedAlgorithms([]);
 
         $logoutRequest = LogoutRequest::fromXML(self::$xmlRepresentation->documentElement);
         $issuer = $logoutRequest->getIssuer();
