@@ -266,7 +266,8 @@ class SOAPClient
     public static function validateSSL(string $data, XMLSecurityKey $key): void
     {
         $container = ContainerSingleton::getInstance();
-        $keyInfo = openssl_pkey_get_details($key->key);
+        $publicKey = openssl_pkey_get_public($key->key);
+        $keyInfo = openssl_pkey_get_details($publicKey);
         if ($keyInfo === false) {
             throw new Exception('Unable to get key details from XMLSecurityKey.');
         }
