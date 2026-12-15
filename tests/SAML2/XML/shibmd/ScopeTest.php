@@ -85,7 +85,7 @@ final class ScopeTest extends TestCase
 
         $xpCache = XPath::getXPath($scopeElement);
         /** @var \Dom\Element[] $scopeElements */
-        $scopeElements = XPath::xpQuery($scopeElement, '/root/shibmd:Scope', $xpCache);
+        $scopeElements = XPath::xpQuery($scopeElement, '/root/saml_shibmd:Scope', $xpCache);
         $this->assertCount(1, $scopeElements);
         $scopeElement = $scopeElements[0];
 
