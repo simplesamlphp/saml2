@@ -298,7 +298,7 @@ class SOAPClient
     {
         $soapFault = XPath::xpQuery(
             $soapMessage->firstChild,
-            '/env:Envelope/env:Body/env:Fault',
+            '/env11:Envelope/env11:Body/env11:Fault',
             XPath::getXPath($soapMessage->firstChild),
         );
 
