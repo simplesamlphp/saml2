@@ -32,11 +32,11 @@ class ArtifactResponseTest extends \PHPUnit\Framework\TestCase
 
         $artifactResponseElement = $artifactResponse->toUnsignedXML();
 
-        $artifactIssuer = Utils::xpQuery($artifactResponseElement, './saml:Issuer');
+        $artifactIssuer = Utils::xpQuery($artifactResponseElement, './saml_assertion:Issuer');
         $this->assertCount(1, $artifactIssuer);
         $this->assertEquals($issuer1->getValue(), $artifactIssuer[0]->textContent);
 
-        $authnelement = Utils::xpQuery($artifactResponseElement, './saml_protocol:AuthnRequest/saml:Issuer');
+        $authnelement = Utils::xpQuery($artifactResponseElement, './saml_protocol:AuthnRequest/saml_assertion:Issuer');
         $this->assertCount(1, $authnelement);
         $this->assertEquals($issuer2->getValue(), $authnelement[0]->textContent);
     }

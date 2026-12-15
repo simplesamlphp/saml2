@@ -246,17 +246,18 @@ class Utils
         }
 
         if ($xpCache === null || !$xpCache->document->isSameNode($doc)) {
-            $xpCache = new DOMXPath($doc);
+            $xpCache = new DOMXPath($doc, false);
             $xpCache->registerNamespace('soap-env', Constants::NS_SOAP);
             $xpCache->registerNamespace('saml_protocol', Constants::NS_SAMLP);
             $xpCache->registerNamespace('saml_assertion', Constants::NS_SAML);
             $xpCache->registerNamespace('saml_metadata', Constants::NS_MD);
             $xpCache->registerNamespace('saml_idpdisc', Constants::NS_IDPDISC);
+            $xpCache->registerNamespace('saml_shibmd', Constants::NS_SHIBMD);
             $xpCache->registerNamespace('ds', XMLSecurityDSig::XMLDSIGNS);
             $xpCache->registerNamespace('xenc', XMLSecEnc::XMLENCNS);
         }
 
-        $results = $xpCache->query($query, $node);
+        $results = $xpCache->query($query, $node, false);
         $ret = [];
         for ($i = 0; $i < $results->length; $i++) {
             $ret[$i] = $results->item($i);

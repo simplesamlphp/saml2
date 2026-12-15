@@ -33,7 +33,8 @@ class RoleDescriptorTest extends \PHPUnit\Framework\TestCase
         $document = DOMDocumentFactory::fromString('<root />');
         $roleDescriptorElement = $roleDescriptor->toXML($document->firstChild);
 
-        $roleDescriptorElement = Utils::xpQuery($roleDescriptorElement, '/root/md:RoleDescriptor');
+        /** @var \DOMElement[] $roleDescriptorElement */
+        $roleDescriptorElement = Utils::xpQuery($roleDescriptorElement, '/root/saml_metadata:RoleDescriptor');
         $this->assertCount(1, $roleDescriptorElement);
         $roleDescriptorElement = $roleDescriptorElement[0];
 

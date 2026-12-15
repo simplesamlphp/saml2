@@ -241,7 +241,7 @@ AUTHNREQUEST
         $this->assertEquals("Test data!", $exts[0]->getXML()->textContent);
 
         $xml = $message->toUnsignedXML();
-        $xml_exts = Utils::xpQuery($xml, './samlp:Extensions');
+        $xml_exts = Utils::xpQuery($xml, './saml_protocol:Extensions');
         $this->assertCount(1, $xml_exts);
         $this->assertEquals("test", $xml_exts[0]->childNodes->item(0)->localName);
         $this->assertEquals("Test data!", $xml_exts[0]->childNodes->item(0)->textContent);
