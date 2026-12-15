@@ -26,7 +26,7 @@ class ScopeTest extends \PHPUnit\Framework\TestCase
         $document = DOMDocumentFactory::fromString('<root />');
         $scopeElement = $scope->toXML($document->firstChild);
 
-        $scopeElements = Utils::xpQuery($scopeElement, '/root/shibmd:Scope');
+        $scopeElements = Utils::xpQuery($scopeElement, '/root/saml_shibmd:Scope');
         $this->assertCount(1, $scopeElements);
         /** @var \DOMElement $scopeElement */
         $scopeElement = $scopeElements[0];
@@ -50,7 +50,7 @@ class ScopeTest extends \PHPUnit\Framework\TestCase
         $document = DOMDocumentFactory::fromString('<root />');
         $scopeElement = $scope->toXML($document->firstChild);
 
-        $scopeElements = Utils::xpQuery($scopeElement, '/root/shibmd:Scope');
+        $scopeElements = Utils::xpQuery($scopeElement, '/root/saml_shibmd:Scope');
         $this->assertCount(1, $scopeElements);
         /** @var \DOMElement $scopeElement */
         $scopeElement = $scopeElements[0];
@@ -74,7 +74,7 @@ class ScopeTest extends \PHPUnit\Framework\TestCase
         $document = DOMDocumentFactory::fromString('<root />');
         $scopeElement = $scope->toXML($document->firstChild);
 
-        $scopeElements = Utils::xpQuery($scopeElement, '/root/shibmd:Scope');
+        $scopeElements = Utils::xpQuery($scopeElement, '/root/saml_shibmd:Scope');
         $this->assertCount(1, $scopeElements);
         /** @var \DOMElement $scopeElement */
         $scopeElement = $scopeElements[0];
