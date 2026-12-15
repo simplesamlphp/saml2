@@ -54,7 +54,10 @@ class Utils
     {
         /* Create an XML security object. */
         $objXMLSecDSig = new XMLSecurityDSig();
-        $objXMLSecDSig->enableLegacyMode();
+
+        // Overrule some settings legacy mode without enabling full legacy mode
+        $objXMLSecDSig->allowedSignatureAlgorithms = XMLSecurityDSig::SUPPORTED_SIGNATURE_ALGORITHMS;
+        $objXMLSecDSig->allowedDigestAlgorithms = XMLSecurityDSig::SUPPORTED_DIGEST_ALGORITHMS;
 
         /* Both SAML messages and SAML assertions use the 'ID' attribute. */
         $objXMLSecDSig->idKeys[] = 'ID';
@@ -413,8 +416,10 @@ class Utils
     ): DOMElement {
         $enc = new XMLSecEnc();
 
-        // Enable support for RSA 1.5 in the library. If it's blacklisted, we will throw an exception below.
-        $enc->enableLegacyMode();
+        // Overrule some settings legacy mode without enabling full legacy mode
+        $enc->allowedKeyAlgorithms = XMLSecEnc::SUPPORTED_KEY_ALGORITHMS;
+        $enc->allowedDataAlgorithms = XMLSecEnc::SUPPORTED_DATA_ALGORITHMS;
+        $enc->allowRSA15KeyTransport = true;
 
         $enc->setNode($encryptedData);
         $enc->type = $encryptedData->getAttribute("Type");
