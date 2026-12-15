@@ -31,6 +31,7 @@ class XPath extends \SimpleSAML\XMLSecurity\Utils\XPath
         $xp->registerNamespace('saml_protocol', C::NS_SAMLP);
         $xp->registerNamespace('saml_assertion', C::NS_SAML);
         $xp->registerNamespace('saml_metadata', C::NS_MD);
+        $xp->registerNamespace('saml_shibmd', C::NS_SHIBMD);
 
         return $xp;
     }
