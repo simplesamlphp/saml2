@@ -105,7 +105,7 @@ class SOAP extends Binding implements SynchronousBindingInterface
 
         $xpCache = XPath::getXPath($document->documentElement);
         /** @var \DOMElement[] $results */
-        $results = XPath::xpQuery($xml, '/SOAP-ENV:Envelope/SOAP-ENV:Body/*[1]', $xpCache);
+        $results = XPath::xpQuery($xml, '/env11:Envelope/env11:Body/*[1]', $xpCache);
 
         return MessageFactory::fromXML($results[0]);
     }
