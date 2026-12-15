@@ -312,8 +312,7 @@ class HTTPArtifact extends Binding implements AsynchronousBindingInterface, Rela
             ->getSignature()
             ->getSignedInfo()
             ->getSignatureMethod()
-            ->getAlgorithm()
-            ->getValue();
+            ->getAlgorithm();
 
         $factory = new SignatureAlgorithmFactory($blacklist);
 
