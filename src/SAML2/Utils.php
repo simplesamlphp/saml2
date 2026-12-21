@@ -72,6 +72,18 @@ class Utils
         $signatureElement = $signatureElement[0];
         $objXMLSecDSig->sigNode = $signatureElement;
 
+        /** Locate the XMLDSig Reference elements */
+        /** @var \DOMElement[] $referenceElements */
+        $referenceElements = self::xpQuery(
+            $signatureElement,
+            './ds:SignedInfo/ds:Reference'
+        );
+        if (count($referenceElements) !== 1) {
+            throw new Exception(
+                'XMLSec: expected exactly one ds:Reference element in ds:SignedInfo.'
+            );
+        }
+
         /** Locate the XMLDSig Transform elements */
         /** @var \DOMElement[] $transformElement */
         $transformElement = self::xpQuery($signatureElement, './ds:SignedInfo/ds:Reference/ds:Transforms/ds:Transform');
