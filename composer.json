@@ -55,6 +55,14 @@
         }
     },
     "config": {
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-qm13-mzrz-mrcy": "WONT-FIX: upgrade to v4.21+ instead",
+                    "PKSA-b8d5-f8d4-sfzq": "Solved in the saml2-library instead"
+                }
+            }
+        },
         "allow-plugins": {
             "composer/package-versions-deprecated": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
