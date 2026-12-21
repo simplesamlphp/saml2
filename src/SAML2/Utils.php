@@ -54,6 +54,7 @@ class Utils
     {
         /* Create an XML security object. */
         $objXMLSecDSig = new XMLSecurityDSig();
+        $objXMLSecDSig->allowXPathTransforms = false;
 
         /* Both SAML messages and SAML assertions use the 'ID' attribute. */
         $objXMLSecDSig->idKeys[] = 'ID';
