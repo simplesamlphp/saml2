@@ -9,6 +9,7 @@ use SimpleSAML\SAML2\Assertion\Validation\AssertionConstraintValidator;
 use SimpleSAML\SAML2\Assertion\Validation\Result;
 use SimpleSAML\SAML2\Configuration\ServiceProvider;
 use SimpleSAML\SAML2\Configuration\ServiceProviderAware;
+use SimpleSAML\SAML2\Constants as C;
 use SimpleSAML\SAML2\XML\saml\Assertion;
 
 use function implode;
@@ -44,17 +45,35 @@ class SpIsValidAudience implements
     {
         Assert::notEmpty($this->serviceProvider);
 
-        $conditions = $assertion->getConditions();
-        if ($conditions === null) {
-            return;
-        }
+        $needAudience = false;
 
-        $audienceRestrictions = $conditions->getAudienceRestriction();
-        if (empty($audienceRestrictions)) {
-            return;
+        // 4.1.4.2 <Response> Usage
+        // The assertion(s) containing a bearer subject confirmation
+        // MUST contain an <AudienceRestriction> including the
+        // service provider's unique identifier as an <Audience>.
+        $subjectConfirmation = $assertion?->getSubject()?->getSubjectConfirmation();
+        foreach ($subjectConfirmation as $confirmation) {
+            if ($confirmation->getMethod() === C::CM_BEARER) {
+                $needAudience = true;
+                break;
+            }
         }
 
         $entityId = $this->serviceProvider->getEntityId();
+        $audienceRestrictions = $assertion->getConditions()?->getAudienceRestriction();
+        if (empty($audienceRestrictions)) {
+            if ($needAudience) {
+                $result->addError(sprintf(
+                    'The configured Service Provider [%s] is not a valid audience for the assertion.'
+                      . ' There is no %s-element',
+                    strval($entityId),
+                    $audienceRestrictions === null ? 'Conditions' : 'AudienceRestriction',
+                ));
+            }
+
+            return;
+        }
+
         foreach ($audienceRestrictions as $audienceRestriction) {
             $all = [];
             $validAudienceRestriction = false;
