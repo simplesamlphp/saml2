@@ -12,7 +12,6 @@ use Psr\Log\NullLogger;
 use SimpleSAML\SAML2\Certificate\Key;
 use SimpleSAML\SAML2\Certificate\KeyCollection;
 use SimpleSAML\SAML2\Certificate\KeyLoader;
-use SimpleSAML\SAML2\Certificate\X509;
 use SimpleSAML\SAML2\Configuration\CertificateProvider;
 use SimpleSAML\SAML2\Configuration\IdentityProvider;
 use SimpleSAML\SAML2\Signature\PublicKeyValidator;
@@ -42,12 +41,12 @@ final class PublicKeyValidatorKeyUsageTest extends MockeryTestCase
     public function testKeyLoaderHonoursSigningUsageFilter(): void
     {
         $signingCert = PEMCertificatesMock::getPlainCertificateContents(
-            PEMCertificatesMock::CERTIFICATE
+            PEMCertificatesMock::CERTIFICATE,
         );
         // Use a different certificate for the encryption-only entry so the
         // two keys are distinguishable.
         $encryptionCert = PEMCertificatesMock::getPlainCertificateContents(
-            PEMCertificatesMock::OTHER_CERTIFICATE
+            PEMCertificatesMock::OTHER_CERTIFICATE,
         );
 
         $config = new IdentityProvider([
@@ -94,13 +93,13 @@ final class PublicKeyValidatorKeyUsageTest extends MockeryTestCase
             // The critical assertion: the usage argument must be 'signing'
             ->with($mockConfig, Key::USAGE_SIGNING)
             ->once()
-            ->andReturn(new KeyCollection()); // empty → canValidate returns false
+            ->andReturn(new KeyCollection());
 
         $validator = new PublicKeyValidator(new NullLogger(), $keyLoader);
 
         $this->assertFalse(
             $validator->canValidate($mockSignedElement, $mockConfig),
-            'With only encryption-only keys (or none), canValidate must be false'
+            'With only encryption-only keys (or none), canValidate must be false',
         );
     }
 
@@ -122,9 +121,9 @@ final class PublicKeyValidatorKeyUsageTest extends MockeryTestCase
                 [
                     'type'            => 'X509Certificate',
                     'X509Certificate' => PEMCertificatesMock::getPlainCertificateContents(
-                        PEMCertificatesMock::CERTIFICATE
+                        PEMCertificatesMock::CERTIFICATE,
                     ),
-                    'signing'         => false,   // <-- the bug allowed this
+                    'signing'         => false,
                     'encryption'      => true,
                 ],
             ],
@@ -133,7 +132,7 @@ final class PublicKeyValidatorKeyUsageTest extends MockeryTestCase
         $validator = new PublicKeyValidator(new SimpleTestLogger(), new KeyLoader());
 
         $doc = DOMDocumentFactory::fromFile(
-            dirname(__FILE__, 2) . '/resources/xml/response/signedresponse_with_unsignedassertion.xml'
+            dirname(__FILE__, 2) . '/resources/xml/response/signedresponse_with_unsignedassertion.xml',
         );
         $response = Response::fromXML($doc->documentElement);
 
@@ -141,7 +140,7 @@ final class PublicKeyValidatorKeyUsageTest extends MockeryTestCase
         // attempt validation.
         $this->assertFalse(
             $validator->canValidate($response, $encryptionOnlyConfig),
-            'Encryption-only key must not be considered for signature validation'
+            'Encryption-only key must not be considered for signature validation',
         );
     }
 
@@ -157,7 +156,7 @@ final class PublicKeyValidatorKeyUsageTest extends MockeryTestCase
                 [
                     'type'            => 'X509Certificate',
                     'X509Certificate' => PEMCertificatesMock::getPlainCertificateContents(
-                        PEMCertificatesMock::CERTIFICATE
+                        PEMCertificatesMock::CERTIFICATE,
                     ),
                     'signing'         => true,
                     'encryption'      => false,
@@ -168,7 +167,7 @@ final class PublicKeyValidatorKeyUsageTest extends MockeryTestCase
         $validator = new PublicKeyValidator(new SimpleTestLogger(), new KeyLoader());
 
         $doc = DOMDocumentFactory::fromFile(
-            dirname(__FILE__, 2) . '/resources/xml/response/signedresponse_with_unsignedassertion.xml'
+            dirname(__FILE__, 2) . '/resources/xml/response/signedresponse_with_unsignedassertion.xml',
         );
         $response = Response::fromXML($doc->documentElement);
 
