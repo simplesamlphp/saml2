@@ -48,8 +48,8 @@ class PublicKeyValidator extends AbstractChainedValidator
     public function canValidate(
         SignedElement $signedElement,
         CertificateProvider $configuration
-    ) : bool {
-        $this->configuredKeys = $this->keyLoader->extractPublicKeys($configuration);
+    ): bool {
+        $this->configuredKeys = $this->keyLoader->extractPublicKeys($configuration, Key::USAGE_SIGNING);
 
         return !!count($this->configuredKeys);
     }
