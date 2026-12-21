@@ -9,11 +9,9 @@ use SAML2\Assertion\Validation\AssertionConstraintValidator;
 use SAML2\Assertion\Validation\Result;
 use SAML2\Configuration\ServiceProvider;
 use SAML2\Configuration\ServiceProviderAware;
+use SAML2\Constants as C;
 
-class SpIsValidAudience implements
-    AssertionConstraintValidator,
-    ServiceProviderAware
-{
+class SpIsValidAudience {
     /**
      * @var \SAML2\Configuration\ServiceProvider
      */
@@ -37,12 +35,33 @@ class SpIsValidAudience implements
      */
     public function validate(Assertion $assertion, Result $result) : void
     {
-        $intendedAudiences = $assertion->getValidAudiences();
-        if ($intendedAudiences === null) {
-            return;
+        $needAudience = false;
+
+        // 4.1.4.2 <Response> Usage
+        // The assertion(s) containing a bearer subject confirmation
+        // MUST contain an <AudienceRestriction> including the
+        // service provider's unique identifier as an <Audience>.
+        $subjectConfirmation = $assertion->getSubjectConfirmation();
+        foreach ($subjectConfirmation as $confirmation) {
+            if ($confirmation === C::CM_BEARER) {
+                $needAudience = true;
+                break;
+            }
         }
 
         $entityId = $this->serviceProvider->getEntityId();
+        $intendedAudiences = $assertion->getValidAudiences();
+        if ($intendedAudiences === null) {
+            if ($needAudience) {
+                $result->addError(sprintf(
+                    'The configured Service Provider [%s] is not a valid audience for the assertion.'
+                      . ' There is no Audience',
+                    strval($entityId)
+                ));
+            }
+            return;
+        }
+
         if (!in_array($entityId, $intendedAudiences, true)) {
             $result->addError(sprintf(
                 'The configured Service Provider [%s] is not a valid audience for the assertion. Audiences: [%s]',
