@@ -114,7 +114,11 @@ final class SubjectConfirmationValidatorTest extends TestCase
                     IssueInstant="2020-02-26T12:04:42Z"
                     >
         <saml:Issuer>{$entity_idp}</saml:Issuer>
-        <saml:Conditions/>
+        <saml:Conditions>
+            <saml:AudienceRestriction>
+                <saml:Audience>https://simplesamlphp.org/sp/metadata</saml:Audience>
+            </saml:AudienceRestriction>
+        </saml:Conditions>
         <saml:Subject>
             <saml:NameID SPNameQualifier="{$entity_sp}"
                          Format="{$nameid_persistent}"
@@ -154,8 +158,11 @@ XML
      */
     public function testSubjectConfirmationNonValidation(): void
     {
+        $entity_sp = C::ENTITY_SP;
+        $entity_other = C::ENTITY_OTHER;
+
         $xml = self::$document->saveXML();
-        $manipulated = str_replace(C::ENTITY_SP, C::ENTITY_OTHER, $xml);
+        $manipulated = str_replace("Recipient=\"{$entity_sp}\"", "Recipient=\"{$entity_other}\"", $xml);
         $document = DOMDocumentFactory::fromString($manipulated);
         $assertion = Assertion::fromXML($document->documentElement);
 
