@@ -27,7 +27,9 @@ use SimpleSAML\SAML2\XML\saml\Conditions;
 use SimpleSAML\SAML2\XML\saml\Issuer;
 use SimpleSAML\SAML2\XML\saml\NameID;
 use SimpleSAML\SAML2\XML\saml\Subject;
+use SimpleSAML\SAML2\XML\saml\SubjectConfirmation;
 use SimpleSAML\Test\SAML2\Constants as C;
+use SimpleSAML\Test\SAML2\CustomStatement;
 use SimpleSAML\XML\Type\IDValue;
 
 /**
@@ -314,5 +316,62 @@ final class SpIsValidAudienceTest extends MockeryTestCase
         $validator->validate($assertion, $result);
 
         $this->assertTrue($result->isValid());
+    }
+
+
+    /**
+     */
+    #[Group('assertion-validation')]
+    public function testAnAssertionWithoutSubjectOrAudienceIsValid(): void
+    {
+        $assertion = new Assertion(
+            id: IDValue::fromString('abc123'),
+            issuer: self::$issuer,
+            issueInstant: SAMLDateTimeValue::fromDateTime(self::$clock->now()),
+            statements: [
+                new CustomStatement([
+                    new Audience(SAMLAnyURIValue::fromString(C::ENTITY_OTHER)),
+                ]),
+            ],
+        );
+
+        $this->serviceProvider->shouldReceive('getEntityId')->andReturn(C::ENTITY_SP);
+
+        $validator = new SpIsValidAudience();
+        $validator->setServiceProvider($this->serviceProvider);
+        $result    = new Result();
+
+        $validator->validate($assertion, $result);
+
+        $this->assertTrue($result->isValid());
+    }
+
+
+    /**
+     */
+    #[Group('assertion-validation')]
+    public function testABearerAssertionWithoutAudienceIsInvalid(): void
+    {
+        $assertion = new Assertion(
+            id: IDValue::fromString('abc123'),
+            subject: new Subject(
+                null,
+                [new SubjectConfirmation(SAMLAnyURIValue::fromString(C::CM_BEARER))],
+            ),
+            issuer: self::$issuer,
+            issueInstant: SAMLDateTimeValue::fromDateTime(self::$clock->now()),
+            statements: [self::$authnStatement],
+        );
+
+        $this->serviceProvider->shouldReceive('getEntityId')->andReturn(C::ENTITY_SP);
+
+        $validator = new SpIsValidAudience();
+        $validator->setServiceProvider($this->serviceProvider);
+        $result    = new Result();
+
+        $validator->validate($assertion, $result);
+
+        $this->assertFalse($result->isValid());
+        $this->assertCount(1, $result->getErrors());
     }
 }
