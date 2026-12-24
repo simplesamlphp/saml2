@@ -514,7 +514,7 @@ class Utils
                     throw new Exception('No CipherValue available in the encrypted element.');
                 }
 
-                $pkey = openssl_pkey_get_details(openssl_pkey_get_public($key->key));
+                $pkey = openssl_pkey_get_details(openssl_pkey_get_public($symmetricKeyInfo->key));
                 $pkey = sha1(serialize($pkey), true);
                 $key = sha1($encryptedKey . $pkey, true);
 
