@@ -157,4 +157,24 @@ edF1YfJgq35hcMMLY9RE/0C0bCI=
         $certs = $seh->getCertificates();
         $this->assertEquals($origcerts, $certs);
     }
+
+
+    /**
+     * Test that only an explicit false from a validator counts as not validated.
+     * @return void
+     */
+    public function testValidatorReturnValue() : void
+    {
+        $key = CertificatesMock::getPublicKeySha256();
+
+        $element = new SignedElementHelperMock();
+        $element->addValidator(function () : bool {
+            return false;
+        }, null);
+        $this->assertFalse($element->validate($key));
+
+        $element->addValidator(function () : void {
+        }, null);
+        $this->assertTrue($element->validate($key));
+    }
 }

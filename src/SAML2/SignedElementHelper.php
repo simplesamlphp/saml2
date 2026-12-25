@@ -113,13 +113,17 @@ class SignedElementHelper extends SignedElement
             $data = $validator['Data'];
 
             try {
-                call_user_func($function, $data, $key);
-                /* We were able to validate the message with this validator. */
-
-                return true;
+                // Validators may return void, so only an explicit false means there was nothing to validate.
+                if (call_user_func($function, $data, $key) !== false) {
+                    return true;
+                }
             } catch (\Exception $e) {
                 $exceptions[] = $e;
             }
+        }
+
+        if ($exceptions === []) {
+            return false;
         }
 
         /* No validators were able to validate the message. */
