@@ -11,7 +11,10 @@ use SAML2\Configuration\ServiceProvider;
 use SAML2\Configuration\ServiceProviderAware;
 use SAML2\Constants as C;
 
-class SpIsValidAudience {
+class SpIsValidAudience
+    AssertionConstraintValidator,
+    ServiceProviderAware
+{
     /**
      * @var \SAML2\Configuration\ServiceProvider
      */
