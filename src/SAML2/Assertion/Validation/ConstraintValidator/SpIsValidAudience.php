@@ -43,7 +43,7 @@ class SpIsValidAudience {
         // service provider's unique identifier as an <Audience>.
         $subjectConfirmation = $assertion->getSubjectConfirmation();
         foreach ($subjectConfirmation as $confirmation) {
-            if ($confirmation === C::CM_BEARER) {
+            if ($confirmation->getMethod() === C::CM_BEARER) {
                 $needAudience = true;
                 break;
             }
