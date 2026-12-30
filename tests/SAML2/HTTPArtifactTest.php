@@ -5,12 +5,18 @@ declare(strict_types=1);
 namespace SAML2;
 
 use Exception;
-use PHPUnit\Framework\TestCase;
+use Mockery;
+use Mockery\Adapter\Phpunit\MockeryTestCase;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use ReflectionMethod;
 use SAML2\XML\saml\Issuer;
+use SimpleSAML\Configuration;
+use SimpleSAML\Store\StoreFactory;
+use SimpleSAML\Utils\HTTP;
 use SimpleSAML\XML\DOMDocumentFactory;
 
-class HTTPArtifactTest extends TestCase
+class HTTPArtifactTest extends MockeryTestCase
 {
     private const IDP = 'https://idp.example.org';
 
@@ -18,9 +24,7 @@ class HTTPArtifactTest extends TestCase
 
 
     /**
-     * The Artifact binding depends on simpleSAMLphp, so receive() itself can only be
-     * unit tested for a missing SAMLart parameter.
-     * @return void
+     * Test that the SAMLart parameter is required.
      */
     public function testArtifactMissingUrlParamThrowsException(): void
     {
@@ -30,6 +34,100 @@ class HTTPArtifactTest extends TestCase
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Missing SAMLart parameter.');
         $request = $ha->receive();
+    }
+
+
+    /**
+     * Test that getRedirectURL binds recipient SP entity ID when SP metadata is present.
+     */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testGetRedirectURLStoresBoundSPMetadata(): void
+    {
+        $this->assertRedirectURLStoresRecipient('https://sp.example.org');
+    }
+
+
+    /**
+     * Test that getRedirectURL stores null recipient when SP metadata is omitted.
+     */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testGetRedirectURLStoresNullWhenNoSPMetadata(): void
+    {
+        $this->assertRedirectURLStoresRecipient(null);
+    }
+
+
+    private function assertRedirectURLStoresRecipient(?string $spEntityId): void
+    {
+        $config = Mockery::mock('alias:' . Configuration::class);
+        $config->shouldReceive('getInstance')->once()->withNoArgs()->andReturn($config);
+        $config->shouldReceive('getString')->once()->with('store.type')->andReturn('sql');
+
+        $store = Mockery::mock();
+        $storeFactory = Mockery::mock('alias:' . StoreFactory::class);
+        $storeFactory->shouldReceive('getInstance')->once()->with('sql')->andReturn($store);
+
+        $storedArtifact = null;
+        $stored = null;
+        $expires = null;
+        $store->shouldReceive('set')->once()->andReturnUsing(
+            function (
+                string $type,
+                string $artifact,
+                array $data,
+                int $expiry,
+            ) use (
+                &$storedArtifact,
+                &$stored,
+                &$expires,
+            ): void {
+                $this->assertSame('artifact', $type);
+                $storedArtifact = $artifact;
+                $stored = $data;
+                $expires = $expiry;
+            },
+        );
+
+        $http = Mockery::mock('overload:' . HTTP::class);
+        $http->shouldReceive('addURLparameters')->once()->andReturnUsing(
+            function (string $destination, array $params) use (&$storedArtifact): string {
+                $this->assertSame('https://sp.example.org/acs', $destination);
+                $this->assertSame(['SAMLart' => $storedArtifact], $params);
+                return $destination . '?' . http_build_query($params);
+            },
+        );
+
+        $response = new Response();
+        $issuer = new Issuer();
+        $issuer->setValue('https://idp.example.org');
+        $response->setIssuer($issuer);
+        $response->setDestination('https://sp.example.org/acs');
+        $assertion = new Assertion();
+        $assertion->setIssuer($issuer);
+        $response->setAssertions([$assertion]);
+
+        $ha = new HTTPArtifact();
+        if ($spEntityId !== null) {
+            $config->shouldReceive('getOptionalString')->once()->with('entityid', null)->andReturn($spEntityId);
+            $ha->setSPMetadata($config);
+        }
+
+        $before = Utilities\Temporal::getTime();
+        $url = $ha->getRedirectURL($response);
+        $after = Utilities\Temporal::getTime();
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $params);
+        $this->assertArrayHasKey('SAMLart', $params);
+        $this->assertSame($storedArtifact, $params['SAMLart']);
+        $this->assertIsArray($stored);
+        $this->assertArrayHasKey('sp', $stored);
+        $this->assertSame($spEntityId, $stored['sp']);
+        $this->assertIsString($stored['response']);
+        $xml = $response->toUnsignedXML();
+        $this->assertSame($xml->ownerDocument->saveXML($xml), $stored['response']);
+        $this->assertGreaterThanOrEqual($before + 900, $expires);
+        $this->assertLessThanOrEqual($after + 900, $expires);
     }
 
 
