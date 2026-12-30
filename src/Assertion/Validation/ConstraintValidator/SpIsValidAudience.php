@@ -51,7 +51,7 @@ class SpIsValidAudience implements
         // The assertion(s) containing a bearer subject confirmation
         // MUST contain an <AudienceRestriction> including the
         // service provider's unique identifier as an <Audience>.
-        $subjectConfirmation = $assertion?->getSubject()->getSubjectConfirmation();
+        $subjectConfirmation = $assertion->getSubject()?->getSubjectConfirmation() ?? [];
         foreach ($subjectConfirmation as $confirmation) {
             if ($confirmation->getMethod()->equals(C::CM_BEARER)) {
                 $needAudience = true;
