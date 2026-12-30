@@ -41,6 +41,61 @@ parameters:
 			path: tests/SAML2/Assertion/Validation/SubjectConfirmationValidatorTest.php
 
 		-
+			message: "#^Call to method setAssertions\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Response\\.$#"
+			count: 1
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
+			message: "#^Call to method setDestination\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Response\\.$#"
+			count: 1
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
+			message: "#^Call to method setIssuer\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Assertion\\.$#"
+			count: 1
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
+			message: "#^Call to method setIssuer\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Response\\.$#"
+			count: 1
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
+			message: "#^Call to method setValue\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Issuer\\.$#"
+			count: 1
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
+			message: "#^Call to method toUnsignedXML\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Response\\.$#"
+			count: 1
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
+			message: "#^Call to static method getTime\\(\\) on an unknown class SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Utilities\\\\Temporal\\.$#"
+			count: 2
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
+			message: "#^Instantiated class SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Assertion not found\\.$#"
+			count: 1
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
+			message: "#^Instantiated class SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Issuer not found\\.$#"
+			count: 1
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
+			message: "#^Instantiated class SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Response not found\\.$#"
+			count: 1
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method SimpleSAML\\\\SAML2\\\\Binding\\\\HTTPArtifact\\:\\:getRedirectURL\\(\\) expects SimpleSAML\\\\SAML2\\\\XML\\\\samlp\\\\AbstractMessage, SimpleSAML\\\\Test\\\\SAML2\\\\Binding\\\\Response given\\.$#"
+			count: 1
+			path: tests/SAML2/Binding/HTTPArtifactTest.php
+
+		-
 			message: "#^Parameter \\#1 \\$element of method SimpleSAML\\\\SAML2\\\\Certificate\\\\KeyCollection\\:\\:add\\(\\) expects SimpleSAML\\\\SAML2\\\\Certificate\\\\Key, string given\\.$#"
 			count: 1
 			path: tests/SAML2/Certificate/KeyCollectionTest.php
