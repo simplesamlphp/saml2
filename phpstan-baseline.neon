@@ -205,6 +205,12 @@ parameters:
 			path: src/SAML2/HTTPArtifact.php
 
 		-
+			message: '#^Call to method getOptionalString\(\) on an unknown class SimpleSAML\\Configuration\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/SAML2/HTTPArtifact.php
+
+		-
 			message: '#^Call to static method addSign\(\) on an unknown class SimpleSAML\\Module\\saml\\Message\.$#'
 			identifier: class.notFound
 			count: 1
@@ -224,6 +230,12 @@ parameters:
 
 		-
 			message: '#^Call to static method getMetadataHandler\(\) on an unknown class SimpleSAML\\Metadata\\MetaDataStorageHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/SAML2/HTTPArtifact.php
+
+		-
+			message: '#^Class SimpleSAML\\Configuration not found\.$#'
 			identifier: class.notFound
 			count: 1
 			path: src/SAML2/HTTPArtifact.php

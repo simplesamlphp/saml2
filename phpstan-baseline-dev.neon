@@ -5,3 +5,39 @@ parameters:
 			identifier: method.notFound
 			count: 3
 			path: tests/SAML2/Certificate/KeyLoaderTest.php
+
+		-
+			message: '#^Call to method shouldReceive\(\) on an unknown class SimpleSAML\\Configuration\.$#'
+			identifier: class.notFound
+			count: 3
+			path: tests/SAML2/HTTPArtifactTest.php
+
+		-
+			message: '#^Call to method shouldReceive\(\) on an unknown class SimpleSAML\\Store\\StoreFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/SAML2/HTTPArtifactTest.php
+
+		-
+			message: '#^Call to method shouldReceive\(\) on an unknown class SimpleSAML\\Utils\\HTTP\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/SAML2/HTTPArtifactTest.php
+
+		-
+			message: '#^Class SimpleSAML\\Configuration not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/SAML2/HTTPArtifactTest.php
+
+		-
+			message: '#^Class SimpleSAML\\Store\\StoreFactory not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/SAML2/HTTPArtifactTest.php
+
+		-
+			message: '#^Class SimpleSAML\\Utils\\HTTP not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/SAML2/HTTPArtifactTest.php
