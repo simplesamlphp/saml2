@@ -478,6 +478,7 @@ class Utils
             /** @var XMLSecEnc $encKey */
             $encKey = $symmetricKeyInfo->encryptedCtx;
             $symmetricKeyInfo->key = $inputKey->key;
+            $symmetricKeyInfo->passphrase = $inputKey->passphrase;
 
             $keySize = $symmetricKey->getSymmetricKeySize();
             if ($keySize === null) {
