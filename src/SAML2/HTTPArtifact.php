@@ -148,6 +148,25 @@ class HTTPArtifact extends Binding
         /** @var \SAML2\ArtifactResponse $artifactResponse */
         $artifactResponse = $soap->send($ar, $this->spMetadata, $idpMetadata);
 
+        $samlResponse = $this->extractMessage($artifactResponse, $idpMetadata->getString('entityid'));
+
+        if (isset($_REQUEST['RelayState'])) {
+            $samlResponse->setRelayState($_REQUEST['RelayState']);
+        }
+
+        return $samlResponse;
+    }
+
+
+    /**
+     * Extract the message embedded in an ArtifactResponse.
+     *
+     * @param \SAML2\ArtifactResponse $artifactResponse
+     * @param string $idpEntityId The entity the artifact was resolved at.
+     * @throws \Exception
+     */
+    private function extractMessage(ArtifactResponse $artifactResponse, string $idpEntityId): Message
+    {
         if (!$artifactResponse->isSuccess()) {
             throw new Exception('Received error from ArtifactResolutionService.');
         }
@@ -162,8 +181,29 @@ class HTTPArtifact extends Binding
         $samlResponse = Message::fromXML($xml);
         $samlResponse->addValidator([get_class($this), 'validateSignature'], $artifactResponse);
 
-        if (isset($_REQUEST['RelayState'])) {
-            $samlResponse->setRelayState($_REQUEST['RelayState']);
+        // The ArtifactResponse only vouches for messages issued by the entity the artifact was resolved at.
+        $issuers = [$samlResponse->getIssuer()];
+        if ($issuers[0] === null && $samlResponse instanceof Response) {
+            $issuers = [];
+            foreach ($samlResponse->getAssertions() as $assertion) {
+                if ($assertion instanceof Assertion) {
+                    $issuers[] = $assertion->getIssuer();
+                }
+            }
+        }
+
+        if ($issuers === [] || in_array(null, $issuers, true)) {
+            throw new Exception('Missing issuer in message received through artifact resolution.');
+        }
+
+        foreach ($issuers as $issuer) {
+            if ($issuer->getValue() !== $idpEntityId) {
+                throw new Exception(sprintf(
+                    'Issuer %s of the received message does not match the artifact issuer %s.',
+                    var_export($issuer->getValue(), true),
+                    var_export($idpEntityId, true),
+                ));
+            }
         }
 
         return $samlResponse;

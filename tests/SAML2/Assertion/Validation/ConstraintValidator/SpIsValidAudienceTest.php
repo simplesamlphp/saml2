@@ -40,6 +40,7 @@ class SpIsValidAudienceTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
     public function whenNoValidAudiencesAreGivenTheAssertionIsValid(): void
     {
         $this->assertion->shouldReceive('getValidAudiences')->andReturn(null);
+        $this->assertion->shouldReceive('getSubjectConfirmation')->andReturn([]);
         $this->serviceProvider->shouldReceive('getEntityId')->andReturn('entityId');
 
         $validator = new SpIsValidAudience();
@@ -59,6 +60,7 @@ class SpIsValidAudienceTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
     public function ifTheSpEntityIdIsNotInTheValidAudiencesTheAssertionIsInvalid(): void
     {
         $this->assertion->shouldReceive('getValidAudiences')->andReturn(['someEntityId']);
+        $this->assertion->shouldReceive('getSubjectConfirmation')->andReturn([]);
         $this->serviceProvider->shouldReceive('getEntityId')->andReturn('anotherEntityId');
 
         $validator = new SpIsValidAudience();
@@ -79,6 +81,7 @@ class SpIsValidAudienceTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
     public function theAssertionIsValidWhenTheCurrentSpEntityIdIsValidAudience(): void
     {
         $this->assertion->shouldReceive('getValidAudiences')->andReturn(['foo', 'bar', 'validEntityId', 'baz']);
+        $this->assertion->shouldReceive('getSubjectConfirmation')->andReturn([]);
         $this->serviceProvider->shouldReceive('getEntityId')->andReturn('validEntityId');
 
         $validator = new SpIsValidAudience();

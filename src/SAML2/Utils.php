@@ -54,7 +54,10 @@ class Utils
     {
         /* Create an XML security object. */
         $objXMLSecDSig = new XMLSecurityDSig();
-        $objXMLSecDSig->enableLegacyMode();
+
+        // Overrule some settings legacy mode without enabling full legacy mode
+        $objXMLSecDSig->allowedSignatureAlgorithms = XMLSecurityDSig::SUPPORTED_SIGNATURE_ALGORITHMS;
+        $objXMLSecDSig->allowedDigestAlgorithms = XMLSecurityDSig::SUPPORTED_DIGEST_ALGORITHMS;
 
         /* Both SAML messages and SAML assertions use the 'ID' attribute. */
         $objXMLSecDSig->idKeys[] = 'ID';
@@ -71,6 +74,18 @@ class Utils
         }
         $signatureElement = $signatureElement[0];
         $objXMLSecDSig->sigNode = $signatureElement;
+
+        /** Locate the XMLDSig Reference elements */
+        /** @var \DOMElement[] $referenceElements */
+        $referenceElements = self::xpQuery(
+            $signatureElement,
+            './ds:SignedInfo/ds:Reference'
+        );
+        if (count($referenceElements) !== 1) {
+            throw new Exception(
+                'XMLSec: expected exactly one ds:Reference element in ds:SignedInfo.'
+            );
+        }
 
         /** Locate the XMLDSig Transform elements */
         /** @var \DOMElement[] $transformElement */
@@ -251,17 +266,18 @@ class Utils
         }
 
         if ($xpCache === null || !$xpCache->document->isSameNode($doc)) {
-            $xpCache = new DOMXPath($doc);
+            $xpCache = new DOMXPath($doc, false);
             $xpCache->registerNamespace('soap-env', Constants::NS_SOAP);
             $xpCache->registerNamespace('saml_protocol', Constants::NS_SAMLP);
             $xpCache->registerNamespace('saml_assertion', Constants::NS_SAML);
             $xpCache->registerNamespace('saml_metadata', Constants::NS_MD);
             $xpCache->registerNamespace('saml_idpdisc', Constants::NS_IDPDISC);
+            $xpCache->registerNamespace('saml_shibmd', Constants::NS_SHIBMD);
             $xpCache->registerNamespace('ds', XMLSecurityDSig::XMLDSIGNS);
             $xpCache->registerNamespace('xenc', XMLSecEnc::XMLENCNS);
         }
 
-        $results = $xpCache->query($query, $node);
+        $results = $xpCache->query($query, $node, false);
         $ret = [];
         for ($i = 0; $i < $results->length; $i++) {
             $ret[$i] = $results->item($i);
@@ -413,8 +429,10 @@ class Utils
     ): DOMElement {
         $enc = new XMLSecEnc();
 
-        // Enable support for RSA 1.5 in the library. If it's blacklisted, we will throw an exception below.
-        $enc->enableLegacyMode();
+        // Overrule some settings legacy mode without enabling full legacy mode
+        $enc->allowedKeyAlgorithms = XMLSecEnc::SUPPORTED_KEY_ALGORITHMS;
+        $enc->allowedDataAlgorithms = XMLSecEnc::SUPPORTED_DATA_ALGORITHMS;
+        $enc->allowRSA15KeyTransport = true;
 
         $enc->setNode($encryptedData);
         $enc->type = $encryptedData->getAttribute("Type");
@@ -460,6 +478,7 @@ class Utils
             /** @var XMLSecEnc $encKey */
             $encKey = $symmetricKeyInfo->encryptedCtx;
             $symmetricKeyInfo->key = $inputKey->key;
+            $symmetricKeyInfo->passphrase = $inputKey->passphrase;
 
             $keySize = $symmetricKey->getSymmetricKeySize();
             if ($keySize === null) {
@@ -496,7 +515,7 @@ class Utils
                     throw new Exception('No CipherValue available in the encrypted element.');
                 }
 
-                $pkey = openssl_pkey_get_details($symmetricKeyInfo->key);
+                $pkey = openssl_pkey_get_details(openssl_pkey_get_public($symmetricKeyInfo->key));
                 $pkey = sha1(serialize($pkey), true);
                 $key = sha1($encryptedKey . $pkey, true);
 

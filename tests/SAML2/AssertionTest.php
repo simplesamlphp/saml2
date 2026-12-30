@@ -1190,6 +1190,22 @@ XML;
 
 
     /**
+     * Try to parse a signed assertion with more than one reference.
+     */
+    public function testVerifySignedAssertionTooManyReferences(): void
+    {
+        $doc = new DOMDocument();
+        $doc->load(__DIR__ . '/signedassertion_too_many_references.xml');
+
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage(
+            'XMLSec: expected exactly one ds:Reference element in ds:SignedInfo.',
+        );
+        new Assertion($doc->firstChild);
+    }
+
+
+    /**
      * Try to parse a signed assertion with more than two transforms.
      */
     public function testVerifySignedAssertionTooManyTransforms(): void
