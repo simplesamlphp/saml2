@@ -210,26 +210,20 @@ class HTTPRedirect extends Binding implements AsynchronousBindingInterface, Rela
         $signingEntity = $message->getIssuer()?->getContent()->getValue();
         $keys = $container->getPublicSigningKeysForEntity($signingEntity);
 
-        $verifiedCount = 0;
+        if (count($keys) === 0) {
+            throw new SignatureVerificationFailedException('Failed to verify signature. No keys.');
+        }
 
         foreach ($keys as $k) {
             // $k is PublicKey
             $verifier = $signatureAlgo->getAlgorithm(urldecode($query['SigAlg']), $k);
 
-            if ($verifier->verify($signedQuery, base64_decode(urldecode($query['Signature']))) === false) {
-                throw new SignatureVerificationFailedException('Failed to verify signature.');
+            if ($verifier->verify($signedQuery, base64_decode(urldecode($query['Signature']))) === true) {
+                return $message;
             }
-            $verifiedCount++;
-        }
-        if (count($keys) === 0) {
-            throw new SignatureVerificationFailedException('Failed to verify signature. No keys.');
-        }
-        // double check. Should never happen.
-        if ($verifiedCount !== count($keys)) {
-            throw new SignatureVerificationFailedException('Failed to verify all signatures.');
         }
 
-        return $message;
+        throw new SignatureVerificationFailedException('Failed to verify signature.');
     }
 
 
