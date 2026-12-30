@@ -55,7 +55,29 @@ class HTTPArtifact extends Binding
         $artifactData = $message->toUnsignedXML();
         $artifactDataString = $artifactData->ownerDocument->saveXML($artifactData);
 
-        $store->set('artifact', $artifact, $artifactDataString, Temporal::getTime() + 15*60);
+        // SAML 2.0 Core (oasis-sstc-saml-core-2.0-os), Section 3.5.3: Processing Rules
+        // "Some SAML protocol messages, most particularly the <AuthnRequest> message in some profiles, MAY
+        // be intended for consumption by any party that receives it and can respond appropriately. In most other
+        // cases, however, a message is intended for a specific entity. In such cases, the artifact when issued MUST
+        // be associated with the intended recipient of the message that the artifact represents. If the artifact issuer
+        // receives an <ArtifactResolve> message from a requester that cannot authenticate itself as the
+        // original intended recipient, then the artifact issuer MUST return an empty response."
+        //
+        // Associate the artifact with the intended recipient Service Provider (SP) entity ID.
+        $spEntityId = null;
+        if ($this->spMetadata instanceof Configuration) {
+            $spEntityId = $this->spMetadata->getOptionalString('entityid', null);
+        }
+
+        $store->set(
+            'artifact',
+            $artifact,
+            [
+                'sp' => $spEntityId,
+                'response' => $artifactDataString
+            ],
+            Temporal::getTime() + (15 * 60)
+        );
 
         $params = [
             'SAMLart' => $artifact,
